@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports &amp; analytics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</helmet>
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:15px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Reports</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">December 2026</div>
+    </div>
+    <div style="display:flex;gap:9px">
+      <input type="month" aria-label="Month" value="2026-12" style="border:1px solid #cbd5e1;border-radius:9px;padding:10px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+      <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;color:#475569;font-family:inherit">⬇ Export</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:13px">
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles delivered</div>
+      <div style="font-size:24px;font-weight:700;color:#1C7FD6;margin-top:4px">1,642</div>
+      <div style="font-size:11px;color:#047857;margin-top:2px">▲ 9% vs November</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total collected</div>
+      <div style="font-size:24px;font-weight:700;color:#047857;margin-top:4px">Rs 104,000</div>
+      <div style="font-size:11px;color:#047857;margin-top:2px">▲ 4% vs November</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total udhaar</div>
+      <div style="font-size:24px;font-weight:700;color:#b45309;margin-top:4px">Rs 86,400</div>
+      <div style="font-size:11px;color:#b45309;margin-top:2px">▲ Rs 6,200 this month</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles not returned</div>
+      <div style="font-size:24px;font-weight:700;color:#D62027;margin-top:4px">247</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:2px">12 pending over 30 days</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:15px;flex-grow:1;min-height:0">
+
+    <div style="flex-grow:1;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column">
+      <div style="font-size:14.5px;font-weight:600">Collected vs udhaar added — last 6 months</div>
+      <div style="display:flex;gap:18px;margin-top:9px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569"><span style="width:11px;height:11px;border-radius:3px;background:#047857"></span>Collected</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569"><span style="width:11px;height:11px;border-radius:3px;background:#f59e0b"></span>New udhaar</span>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:22px;flex-grow:1;margin-top:14px;border-bottom:1px solid #e2e8f0;padding-bottom:2px">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:{{m.a}}"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:{{m.b}}"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">{{m.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="width:350px;flex-shrink:0;display:flex;flex-direction:column;gap:15px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:14px;font-weight:600">Top customers by bottles</div>
+        <sc-for list="{{top}}" as="t" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">{{t.name}}</span>
+            <span style="font-size:12.5px;font-weight:700">{{t.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:14px;font-weight:600">Deliveries by society</div>
+        <sc-for list="{{bySociety}}" as="s" hint-placeholder-count="5">
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>{{s.name}}</span><span style="font-weight:700">{{s.n}}</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:{{s.w}}"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      { label: "Jul", a: 88000, b: 71000 },
+      { label: "Aug", a: 93000, b: 76000 },
+      { label: "Sep", a: 86000, b: 82000 },
+      { label: "Oct", a: 97000, b: 79000 },
+      { label: "Nov", a: 100000, b: 88000 },
+      { label: "Dec", a: 104000, b: 94000 }
+    ];
+    const max = 115000;
+    return {
+      months: data.map((m) => ({
+        label: m.label,
+        a: Math.round((m.a / max) * 250) + "px",
+        b: Math.round((m.b / max) * 250) + "px"
+      })),
+      top: [
+        { name: "Naveed Store", n: "184 bottles" },
+        { name: "Hassan Clinic", n: "132 bottles" },
+        { name: "Zubair Traders", n: "118 bottles" },
+        { name: "Al-Noor Flats", n: "96 bottles" },
+        { name: "Shahid Bhai", n: "74 bottles" }
+      ],
+      bySociety: [
+        { name: "Incholi Society", n: 468, w: "100%" },
+        { name: "KU Society", n: 392, w: "84%" },
+        { name: "Quetta Town", n: 310, w: "66%" },
+        { name: "PS Society", n: 243, w: "52%" },
+        { name: "Saadi Town", n: 149, w: "32%" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

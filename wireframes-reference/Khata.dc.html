@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khata / Payments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</helmet>
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Khata / Payments</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">Who owes what, and how long it has been pending</div>
+    </div>
+    <div style="display:flex;gap:12px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:11px;padding:11px 17px;text-align:right">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total to collect</div>
+        <div style="font-size:20px;font-weight:700;color:#b45309;margin-top:2px">Rs 86,400</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:11px;padding:11px 17px;text-align:right">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Received this month</div>
+        <div style="font-size:20px;font-weight:700;color:#047857;margin-top:2px">Rs 104,000</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px">
+    <input type="search" aria-label="Search customer" placeholder="🔍  Search customer…" style="flex-grow:1;border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+    <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:11px 18px;font-size:13px;font-weight:600;font-family:inherit">Showing dues only</button>
+    <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:11px 18px;font-size:13px;font-weight:600;color:#475569;font-family:inherit">📤 Send all reminders</button>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;flex-grow:1;overflow:hidden;min-height:0">
+    <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #e2e8f0;background:#f8fafc">
+      <div style="flex-grow:1;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Customer</div>
+      <div style="width:150px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Society</div>
+      <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Billed</div>
+      <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Paid</div>
+      <div style="width:120px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Balance</div>
+      <div style="width:190px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Action</div>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">{{r.name}}</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">{{r.since}}</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">{{r.area}}</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">{{r.billed}}</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">{{r.paid}}</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:{{r.color}}">{{r.bal}}</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      rows: [
+        { name: "Shahid Bhai", since: "pending 38 days", area: "Incholi Society", billed: "Rs 24,300", paid: "Rs 14,700", bal: "Rs 9,600", color: "#b45309" },
+        { name: "Dr. Farhan", since: "pending 31 days", area: "KU Society", billed: "Rs 19,800", paid: "Rs 12,600", bal: "Rs 7,200", color: "#b45309" },
+        { name: "Naveed Store", since: "pending 27 days", area: "Quetta Town", billed: "Rs 41,400", paid: "Rs 34,600", bal: "Rs 6,800", color: "#b45309" },
+        { name: "Ayesha Apartment", since: "pending 22 days", area: "PS Society", billed: "Rs 16,200", paid: "Rs 10,800", bal: "Rs 5,400", color: "#b45309" },
+        { name: "Imran Sahab", since: "pending 19 days", area: "Saadi Town", billed: "Rs 13,500", paid: "Rs 8,600", bal: "Rs 4,900", color: "#b45309" },
+        { name: "Hassan Clinic", since: "pending 11 days", area: "Incholi Society", billed: "Rs 28,800", paid: "Rs 27,600", bal: "Rs 1,200", color: "#b45309" },
+        { name: "Bilal Residence", since: "pending 8 days", area: "KU Society", billed: "Rs 9,900", paid: "Rs 9,000", bal: "Rs 900", color: "#b45309" },
+        { name: "Mrs. Kiran", since: "cleared 1 Dec", area: "KU Society", billed: "Rs 10,800", paid: "Rs 10,800", bal: "Rs 0", color: "#047857" },
+        { name: "Zubair Traders", since: "cleared 3 Dec", area: "Quetta Town", billed: "Rs 22,500", paid: "Rs 22,500", bal: "Rs 0", color: "#047857" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

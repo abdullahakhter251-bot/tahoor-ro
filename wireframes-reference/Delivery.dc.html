@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delivery Sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</helmet>
+
+<div style="width:390px;height:844px;box-sizing:border-box;background:#EEF4FB;color:#152238;display:flex;flex-direction:column">
+
+  <!-- Top bar -->
+  <div style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:18px;font-weight:700;color:#0D2E63">Tahoor<span style="color:#D62027">.</span></span>
+      <span style="background:#d1fae5;color:#047857;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px">Admin</span>
+    </div>
+    <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;color:#475569;font-family:inherit">☰ Menu</button>
+  </div>
+
+  <div style="flex-grow:1;overflow:hidden;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:12px">
+
+    <div>
+      <div style="font-size:21px;font-weight:700">Delivery Sheet</div>
+      <div style="font-size:12.5px;color:#64748b;margin-top:2px">11 Dec 2026 · 18 of 24 done</div>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <select aria-label="Society" style="flex-grow:1;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:12.5px;font-family:inherit;background:#ffffff;color:#1e293b">
+        <option>All societies</option>
+      </select>
+      <input type="date" aria-label="Date" value="2026-12-11" style="border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:12.5px;font-family:inherit;background:#ffffff;color:#1e293b">
+    </div>
+
+    <!-- Pending card -->
+    <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:13px;padding:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div>
+          <div style="font-size:15px;font-weight:700">Shahid Bhai</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">R-123, Sector 5 · Incholi Society</div>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;flex-shrink:0;text-align:right">Rs 90<br>19L refill</div>
+      </div>
+
+      <div style="display:flex;gap:14px;margin-top:13px">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Given</div>
+          <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden">
+            <button type="button" aria-label="Decrease bottles given" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">−</button>
+            <span style="width:36px;text-align:center;font-size:15px;font-weight:700">2</span>
+            <button type="button" aria-label="Increase bottles given" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">+</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Empties taken</div>
+          <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden">
+            <button type="button" aria-label="Decrease empties taken" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">−</button>
+            <span style="width:36px;text-align:center;font-size:15px;font-weight:700">2</span>
+            <button type="button" aria-label="Increase empties taken" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <button type="button" style="flex-grow:1;background:#059669;color:#ffffff;border:0;border-radius:9px;padding:12px;font-size:13.5px;font-weight:700;font-family:inherit">✅ Delivered</button>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:12px 16px;font-size:13.5px;font-weight:600;color:#475569;font-family:inherit">Skip</button>
+      </div>
+    </div>
+
+    <!-- Done cards -->
+    <sc-for list="{{done}}" as="d" hint-placeholder-count="3">
+      <div style="background:{{d.bg}};border:1px solid {{d.border}};border-radius:13px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="min-width:0">
+          <div style="font-size:14.5px;font-weight:600">{{d.name}}</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">{{d.status}}</div>
+        </div>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;color:#475569;flex-shrink:0;font-family:inherit">Undo</button>
+      </div>
+    </sc-for>
+
+    <div style="text-align:center;font-size:11.5px;color:#94a3b8;padding-top:2px">6 more customers below ↓</div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      done: [
+        { name: "Dr. Farhan", status: "✅ Delivered — 3 given, 3 empties taken", bg: "#ecfdf5", border: "#a7f3d0" },
+        { name: "Naveed Store", status: "✅ Delivered — 5 given, 4 empties taken", bg: "#ecfdf5", border: "#a7f3d0" },
+        { name: "Ayesha Apartment", status: "⏭️ Skipped — nobody home", bg: "#f8fafc", border: "#e2e8f0" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

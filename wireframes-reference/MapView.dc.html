@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map — Scheme 33</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</helmet>
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Customer Map</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">118 houses pinned · 6 still without a pin</div>
+    </div>
+    <select aria-label="Filter by society" style="border:1px solid #cbd5e1;border-radius:9px;padding:11px 15px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+      <option>All societies</option>
+      <option>Incholi Society</option>
+      <option>KU Society</option>
+      <option>Quetta Town</option>
+      <option>PS Society</option>
+    </select>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <!-- Map canvas -->
+    <div style="flex-grow:1;position:relative;border:1px solid #d7e3f0;border-radius:12px;overflow:hidden;background:#e8f0e4;min-width:0">
+      <!-- stylised street grid standing in for the OpenStreetMap tiles -->
+      <div style="position:absolute;inset:0;background:#eaf1e6"></div>
+      <div style="position:absolute;left:0;right:0;top:120px;height:16px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+      <div style="position:absolute;left:0;right:0;top:330px;height:22px;background:#fdf6d8;border-top:1px solid #e6dcae;border-bottom:1px solid #e6dcae"></div>
+      <div style="position:absolute;left:0;right:0;top:530px;height:14px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+      <div style="position:absolute;top:0;bottom:0;left:180px;width:16px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+      <div style="position:absolute;top:0;bottom:0;left:450px;width:22px;background:#fdf6d8;border-left:1px solid #e6dcae;border-right:1px solid #e6dcae"></div>
+      <div style="position:absolute;top:0;bottom:0;left:690px;width:14px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+
+      <div style="position:absolute;left:36px;top:46px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">INCHOLI SOCIETY</div>
+      <div style="position:absolute;left:230px;top:200px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">KU SOCIETY</div>
+      <div style="position:absolute;left:510px;top:420px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">QUETTA TOWN</div>
+      <div style="position:absolute;left:230px;top:600px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">PS SOCIETY</div>
+
+      <!-- pins -->
+      <sc-for list="{{pins}}" as="p" hint-placeholder-count="14">
+        <div style="position:absolute;left:{{p.x}};top:{{p.y}};width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:{{p.c}};border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      </sc-for>
+
+      <!-- open popup -->
+      <div style="position:absolute;left:286px;top:118px;width:208px;background:#ffffff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:12px">
+        <div style="font-size:13.5px;font-weight:700">Shahid Bhai</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px">R-123, Sector 5</div>
+        <div style="font-size:11px;color:#94a3b8;font-style:italic">Incholi Society</div>
+        <div style="font-size:11.5px;margin-top:7px;color:#475569">Bottles held: <strong>4</strong></div>
+        <div style="font-size:11.5px;color:#b45309;font-weight:600">Balance: Rs 9,600</div>
+        <div style="font-size:11.5px;margin-top:7px"><a href="CustomerDetail.dc.html">Open customer →</a></div>
+      </div>
+
+      <div style="position:absolute;left:14px;bottom:10px;font-size:9.5px;color:#64748b;background:rgba(255,255,255,.82);padding:2px 6px;border-radius:4px">© OpenStreetMap contributors — free, no API key</div>
+    </div>
+
+    <!-- Side panel -->
+    <div style="width:310px;flex-shrink:0;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:600">Pin colour</div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:11px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#047857;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Paid up</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#d97706;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Udhaar pending</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#D62027;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Over Rs 5,000 / 30 days</span>
+        </div>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:13.5px;font-weight:600">Houses by society</div>
+        <sc-for list="{{areas}}" as="a" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">{{a.name}}</span>
+            <span style="font-size:12.5px;font-weight:700">{{a.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px">
+        <div style="font-size:12.5px;font-weight:700;color:#9a3412">How a house gets pinned</div>
+        <div style="font-size:11.5px;color:#9a3412;margin-top:5px;line-height:1.55">Open the customer → Edit → tap their house on the small map. No GPS or address lookup needed.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const spots = [
+      [70, 70, "#d97706"], [120, 160, "#047857"], [250, 90, "#D62027"], [330, 150, "#047857"],
+      [95, 250, "#047857"], [280, 255, "#d97706"], [390, 300, "#047857"], [520, 180, "#047857"],
+      [560, 390, "#d97706"], [640, 300, "#047857"], [300, 470, "#D62027"], [160, 520, "#047857"],
+      [430, 560, "#d97706"], [600, 520, "#047857"], [210, 640, "#047857"], [500, 650, "#d97706"]
+    ];
+    return {
+      pins: spots.map((s) => ({ x: s[0] + "px", y: s[1] + "px", c: s[2] })),
+      areas: [
+        { name: "Incholi Society", n: 34 },
+        { name: "KU Society", n: 28 },
+        { name: "Quetta Town", n: 22 },
+        { name: "PS Society", n: 17 },
+        { name: "Saadi Town", n: 11 },
+        { name: "Scheme 33 — Other", n: 6 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahoor RO Plant — App Wireframes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#dfe8f3;font-family:Inter,system-ui,sans-serif;color:#152238;padding:36px 24px 60px}
+  header{max-width:1120px;margin:0 auto 34px}
+  header .mark{font-size:40px;font-weight:700;color:#0D2E63;line-height:1}
+  header .mark span{color:#D62027}
+  header .sub{font-size:10px;font-weight:700;letter-spacing:.2em;color:#475569;margin-top:6px}
+  header h1{font-size:24px;margin:20px 0 6px}
+  header p{font-size:14px;color:#475569;margin:0;line-height:1.6;max-width:720px}
+  .board{max-width:1120px;margin:0 auto 42px}
+  .board h2{font-size:15px;font-weight:700;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+  .board h2 span{font-size:11px;font-weight:500;color:#64748b}
+  .holder{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 6px 22px rgba(13,46,99,.16);background:#fff}
+  .frame{position:absolute;top:0;left:0;transform-origin:top left}
+  footer{max-width:1120px;margin:0 auto;font-size:12.5px;color:#475569;border-top:1px solid #c3d3e6;padding-top:16px;line-height:1.7}
+  @media print{
+    body{background:#fff;padding:0}
+    .board{margin-bottom:0;padding:0}
+    .board:not(:last-of-type){break-after:page}
+    footer{display:none}
+    header{break-after:page}
+    .holder{box-shadow:none;border:1px solid #cbd5e1}
+  }
+  @page{size:A4 landscape;margin:10mm}
+  @media print{
+#b0{transform:scale(0.9600) !important}
+#h-b0{width:538px !important;height:672px !important}
+#b1{transform:scale(0.7636) !important}
+#h-b1{width:1008px !important;height:672px !important}
+#b2{transform:scale(0.7636) !important}
+#h-b2{width:1008px !important;height:672px !important}
+#b3{transform:scale(0.7962) !important}
+#h-b3{width:311px !important;height:672px !important}
+#b4{transform:scale(0.7636) !important}
+#h-b4{width:1008px !important;height:672px !important}
+#b5{transform:scale(0.7636) !important}
+#h-b5{width:1008px !important;height:672px !important}
+#b6{transform:scale(0.7636) !important}
+#h-b6{width:1008px !important;height:672px !important}
+#b7{transform:scale(0.7636) !important}
+#h-b7{width:1008px !important;height:672px !important}
+#b8{transform:scale(0.7636) !important}
+#h-b8{width:1008px !important;height:672px !important}
+#b9{transform:scale(0.7636) !important}
+#h-b9{width:1008px !important;height:672px !important}
+#b10{transform:scale(0.7636) !important}
+#h-b10{width:1008px !important;height:672px !important}
+  }
+#b0 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b0 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b1 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b1 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b2 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b2 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b3 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b3 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b4 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b4 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b5 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b5 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b6 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b6 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b7 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b7 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b8 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b8 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b9 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b9 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+#b10 body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#b10 a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">Tahoor<span>.</span></div>
+  <div class="sub">PREMIUM DRINKING WATER</div>
+  <h1>Water Delivery Management System — Wireframes</h1>
+  <p>Scheme 33, Karachi · 11 screens. Admin accounts can add, edit and delete; view-only accounts see the same screens and numbers with no buttons that change data. Both must sign in. Rates shown use the 19L refill at Rs 90 with no bottle deposit.</p>
+</header>
+
+<section class="board">
+  <h2>Login<span>560 × 700</span></h2>
+  <div id="h-b0" class="holder" style="width:560px;height:700px">
+    <div id="b0" class="frame" style="width:560px;height:700px;transform:scale(1.0000)">
+
+
+<div style="width:560px;height:700px;box-sizing:border-box;background:linear-gradient(#EEF4FB,#DCEAF8);color:#152238;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px">
+
+  <div style="text-align:center;margin-bottom:26px">
+    <div style="font-size:42px;font-weight:700;color:#0D2E63;line-height:1">Tahoor<span style="color:#D62027">.</span></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:.2em;color:#475569;margin-top:7px">PREMIUM DRINKING WATER</div>
+    <div style="display:inline-block;background:#0D2E63;color:#ffffff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:6px 16px;border-radius:5px;margin-top:14px">PURE WATER. PURE TRUST.</div>
+  </div>
+
+  <div style="width:100%;max-width:360px;background:#ffffff;border:1px solid #d7e3f0;border-radius:15px;padding:26px;box-sizing:border-box">
+    <div style="font-size:17px;font-weight:700;text-align:center">Sign in</div>
+    <div style="font-size:12.5px;color:#64748b;text-align:center;margin-top:3px">Scheme 33 water management</div>
+
+    <div style="margin-top:20px">
+      <label for="email" style="display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Email</label>
+      <input id="email" type="email" placeholder="owner@tahoor.pk" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;color:#152238">
+    </div>
+    <div style="margin-top:14px">
+      <label for="pw" style="display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Password</label>
+      <input id="pw" type="password" value="........" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;color:#152238">
+    </div>
+
+    <a href="Main.dc.html" style="display:block;text-align:center;background:#103A7A;color:#ffffff;font-size:14px;font-weight:700;padding:13px;border-radius:9px;margin-top:20px">Sign in</a>
+
+    <div style="font-size:11.5px;color:#94a3b8;text-align:center;margin-top:16px;line-height:1.6">
+      Both admin and view-only accounts<br>must sign in. No public access.
+    </div>
+  </div>
+
+  <div style="margin-top:24px;font-size:11.5px;color:#64748b;text-align:center;line-height:1.7">
+    Orders &amp; delivery · 0331-8411184<br>
+    WhatsApp · JazzCash · EasyPaisa
+  </div>
+
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Dashboard — Admin<span>1320 × 880</span></h2>
+  <div id="h-b1" class="holder" style="width:1120px;height:747px">
+    <div id="b1" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;display:flex;background:#EEF4FB;color:#152238">
+
+  <!-- Sidebar -->
+  <div style="width:236px;flex-shrink:0;background:#ffffff;border-right:1px solid #e2e8f0;box-sizing:border-box;padding:20px 14px;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:0 8px">
+      <div style="font-size:23px;font-weight:700;color:#0D2E63;line-height:1">Tahoor<span style="color:#D62027">.</span></div>
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#64748b;margin-top:4px">PREMIUM DRINKING WATER</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">Scheme 33, Karachi</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:#103A7A;color:#ffffff;font-size:13.5px;font-weight:600">📊 Dashboard</a>
+      <a href="Delivery.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🚚 Delivery Sheet</a>
+      <a href="Customers.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">👥 Customers</a>
+      <a href="Khata.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">💰 Khata / Payments</a>
+      <a href="MapView.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🗺️ Map</a>
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🧾 Expenses</a>
+      <a href="Reports.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">📈 Reports</a>
+      <a href="Settings.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">⚙️ Settings</a>
+    </div>
+    <div style="margin-top:auto;padding:0 8px">
+      <span style="display:inline-block;background:#d1fae5;color:#047857;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">Admin</span>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">owner@tahoor.pk</div>
+    </div>
+  </div>
+
+  <!-- Main area -->
+  <div style="flex-grow:1;box-sizing:border-box;padding:26px 28px;display:flex;flex-direction:column;gap:18px;min-width:0">
+
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div>
+        <div style="font-size:25px;font-weight:700">Dashboard</div>
+        <div style="font-size:13px;color:#64748b;margin-top:2px">Friday, 11 December 2026</div>
+      </div>
+      <a href="Delivery.dc.html" style="display:inline-block;background:#103A7A;color:#ffffff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:9px">🚚 Today's Deliveries</a>
+    </div>
+
+    <!-- Stat cards -->
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px">
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Deliveries today</div>
+        <div style="font-size:27px;font-weight:700;color:#103A7A;margin-top:5px">18 / 24</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">done / due</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles in market</div>
+        <div style="font-size:27px;font-weight:700;color:#0369a1;margin-top:5px">247</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">with customers</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Udhaar to collect</div>
+        <div style="font-size:27px;font-weight:700;color:#b45309;margin-top:5px">Rs 86,400</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">across 31 customers</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Collected this month</div>
+        <div style="font-size:27px;font-weight:700;color:#047857;margin-top:5px">Rs 104,000</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">from 93 customers</div>
+      </div>
+    </div>
+
+    <!-- Chart + dues -->
+    <div style="display:flex;gap:16px;align-items:stretch;flex-grow:1;min-height:0">
+
+      <div style="flex-grow:1;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:17px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column">
+        <div style="font-size:14.5px;font-weight:600">Bottles delivered — last 14 days</div>
+        <div style="display:flex;align-items:flex-end;gap:9px;flex-grow:1;margin-top:16px;border-bottom:1px solid #e2e8f0;padding-bottom:2px">
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:49%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">28</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:67%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">29</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:56%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">30</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:78%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">01</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:45%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">02</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:90%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">03</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:74%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">04</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:60%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">05</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:85%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">06</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:69%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">07</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:92%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">08</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:63%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">09</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:81%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">10</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:73%"></div>
+              <div style="font-size:9.5px;color:#94a3b8">11</div>
+            </div>
+          
+        </div>
+      </div>
+
+      <div style="width:330px;flex-shrink:0;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:17px;box-sizing:border-box;display:flex;flex-direction:column">
+        <div style="font-size:14.5px;font-weight:600">Highest udhaar</div>
+        <div style="margin-top:8px;display:flex;flex-direction:column">
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Shahid Bhai</div>
+                <div style="font-size:10.5px;color:#94a3b8">Incholi Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 9,600</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Dr. Farhan</div>
+                <div style="font-size:10.5px;color:#94a3b8">KU Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 7,200</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Naveed Store</div>
+                <div style="font-size:10.5px;color:#94a3b8">Quetta Town</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 6,800</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Ayesha Apartment</div>
+                <div style="font-size:10.5px;color:#94a3b8">PS Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 5,400</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Imran Sahab</div>
+                <div style="font-size:10.5px;color:#94a3b8">Saadi Town</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 4,900</div>
+            </div>
+          
+        </div>
+        <a href="Khata.dc.html" style="margin-top:auto;display:block;text-align:center;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font-size:13px;font-weight:600;color:#103A7A">Open full khata →</a>
+      </div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:15px 17px;display:flex;align-items:center;gap:26px">
+      <div style="font-size:13px;font-weight:600;color:#475569;flex-shrink:0">Needs attention</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600">⚠️ 6 customers over Rs 5,000 udhaar</span>
+        <span style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600">🍼 12 bottles not returned in 30 days</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Dashboard — View only<span>1320 × 880</span></h2>
+  <div id="h-b2" class="holder" style="width:1120px;height:747px">
+    <div id="b2" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;display:flex;background:#EEF4FB;color:#152238">
+
+  <div style="width:236px;flex-shrink:0;background:#ffffff;border-right:1px solid #e2e8f0;box-sizing:border-box;padding:20px 14px;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:0 8px">
+      <div style="font-size:23px;font-weight:700;color:#0D2E63;line-height:1">Tahoor<span style="color:#D62027">.</span></div>
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#64748b;margin-top:4px">PREMIUM DRINKING WATER</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">Scheme 33, Karachi</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <a href="DashboardViewer.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:#103A7A;color:#ffffff;font-size:13.5px;font-weight:600">📊 Dashboard</a>
+      <a href="Delivery.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🚚 Delivery Sheet</a>
+      <a href="Customers.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">👥 Customers</a>
+      <a href="Khata.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">💰 Khata / Payments</a>
+      <a href="MapView.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🗺️ Map</a>
+      <a href="DashboardViewer.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🧾 Expenses</a>
+      <a href="Reports.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">📈 Reports</a>
+      <div style="padding:11px 12px;font-size:11.5px;color:#cbd5e1;font-style:italic">⚙️ Settings — admin only</div>
+    </div>
+    <div style="margin-top:auto;padding:0 8px">
+      <span style="display:inline-block;background:#e2e8f0;color:#475569;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">View only</span>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">manager@tahoor.pk</div>
+    </div>
+  </div>
+
+  <div style="flex-grow:1;box-sizing:border-box;padding:26px 28px;display:flex;flex-direction:column;gap:17px;min-width:0">
+
+    <div>
+      <div style="font-size:25px;font-weight:700">Dashboard</div>
+      <div style="font-size:13px;color:#64748b;margin-top:2px">Friday, 11 December 2026</div>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 17px;display:flex;align-items:flex-start;gap:12px">
+      <span style="font-size:17px;line-height:1.2">👁️</span>
+      <div>
+        <div style="font-size:13.5px;font-weight:700">View-only account</div>
+        <div style="font-size:12.5px;color:#64748b;margin-top:2px;line-height:1.55">All the same numbers and screens, but nothing can be added, changed or deleted. The database refuses writes from this account, so it stays read-only even outside the app.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Deliveries today</div>
+        <div style="font-size:27px;font-weight:700;color:#103A7A;margin-top:5px">18 / 24</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">done / due</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles in market</div>
+        <div style="font-size:27px;font-weight:700;color:#1C7FD6;margin-top:5px">247</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">with customers</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Udhaar to collect</div>
+        <div style="font-size:27px;font-weight:700;color:#b45309;margin-top:5px">Rs 86,400</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">across 31 customers</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Collected this month</div>
+        <div style="font-size:27px;font-weight:700;color:#047857;margin-top:5px">Rs 104,000</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px">from 93 customers</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+      <div style="flex-grow:1;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column">
+        <div style="font-size:14.5px;font-weight:600">Bottles delivered — last 14 days</div>
+        <div style="display:flex;align-items:flex-end;gap:9px;flex-grow:1;margin-top:16px;border-bottom:1px solid #e2e8f0;padding-bottom:2px">
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:78px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">28</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:107px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">29</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:90px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">30</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:125px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">01</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:72px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">02</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:144px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">03</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:119px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">04</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:96px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">05</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:135px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">06</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:111px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">07</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:148px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">08</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:101px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">09</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:129px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">10</div>
+            </div>
+          
+            <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div style="width:100%;background:#1C7FD6;border-radius:5px 5px 0 0;height:117px"></div>
+              <div style="font-size:9.5px;color:#94a3b8">11</div>
+            </div>
+          
+        </div>
+      </div>
+
+      <div style="width:330px;flex-shrink:0;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;box-sizing:border-box;display:flex;flex-direction:column">
+        <div style="font-size:14.5px;font-weight:600">Highest udhaar</div>
+        <div style="margin-top:8px">
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Shahid Bhai</div>
+                <div style="font-size:10.5px;color:#94a3b8">Incholi Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 9,600</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Dr. Farhan</div>
+                <div style="font-size:10.5px;color:#94a3b8">KU Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 7,200</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Naveed Store</div>
+                <div style="font-size:10.5px;color:#94a3b8">Quetta Town</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 6,800</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Ayesha Apartment</div>
+                <div style="font-size:10.5px;color:#94a3b8">PS Society</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 5,400</div>
+            </div>
+          
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #f1f5f9">
+              <div style="min-width:0">
+                <div style="font-size:13px;font-weight:600">Imran Sahab</div>
+                <div style="font-size:10.5px;color:#94a3b8">Saadi Town</div>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#b45309">Rs 4,900</div>
+            </div>
+          
+        </div>
+        <div style="margin-top:auto;text-align:center;border:1px dashed #cbd5e1;border-radius:9px;padding:10px;font-size:12px;color:#94a3b8">No “Receive payment” button here</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Delivery Sheet (phone)<span>390 × 844</span></h2>
+  <div id="h-b3" class="holder" style="width:390px;height:844px">
+    <div id="b3" class="frame" style="width:390px;height:844px;transform:scale(1.0000)">
+
+
+<div style="width:390px;height:844px;box-sizing:border-box;background:#EEF4FB;color:#152238;display:flex;flex-direction:column">
+
+  <!-- Top bar -->
+  <div style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:18px;font-weight:700;color:#0D2E63">Tahoor<span style="color:#D62027">.</span></span>
+      <span style="background:#d1fae5;color:#047857;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px">Admin</span>
+    </div>
+    <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600;color:#475569;font-family:inherit">☰ Menu</button>
+  </div>
+
+  <div style="flex-grow:1;overflow:hidden;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:12px">
+
+    <div>
+      <div style="font-size:21px;font-weight:700">Delivery Sheet</div>
+      <div style="font-size:12.5px;color:#64748b;margin-top:2px">11 Dec 2026 · 18 of 24 done</div>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <select aria-label="Society" style="flex-grow:1;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:12.5px;font-family:inherit;background:#ffffff;color:#1e293b">
+        <option>All societies</option>
+      </select>
+      <input type="date" aria-label="Date" value="2026-12-11" style="border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:12.5px;font-family:inherit;background:#ffffff;color:#1e293b">
+    </div>
+
+    <!-- Pending card -->
+    <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:13px;padding:14px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div>
+          <div style="font-size:15px;font-weight:700">Shahid Bhai</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">R-123, Sector 5 · Incholi Society</div>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;flex-shrink:0;text-align:right">Rs 90<br>19L refill</div>
+      </div>
+
+      <div style="display:flex;gap:14px;margin-top:13px">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Given</div>
+          <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden">
+            <button type="button" aria-label="Decrease bottles given" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">−</button>
+            <span style="width:36px;text-align:center;font-size:15px;font-weight:700">2</span>
+            <button type="button" aria-label="Increase bottles given" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">+</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Empties taken</div>
+          <div style="display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden">
+            <button type="button" aria-label="Decrease empties taken" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">−</button>
+            <span style="width:36px;text-align:center;font-size:15px;font-weight:700">2</span>
+            <button type="button" aria-label="Increase empties taken" style="padding:8px 13px;font-size:17px;font-weight:700;background:#f8fafc;border:0;color:#475569;font-family:inherit">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <button type="button" style="flex-grow:1;background:#059669;color:#ffffff;border:0;border-radius:9px;padding:12px;font-size:13.5px;font-weight:700;font-family:inherit">✅ Delivered</button>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:12px 16px;font-size:13.5px;font-weight:600;color:#475569;font-family:inherit">Skip</button>
+      </div>
+    </div>
+
+    <!-- Done cards -->
+    
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:13px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="min-width:0">
+          <div style="font-size:14.5px;font-weight:600">Dr. Farhan</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">✅ Delivered — 3 given, 3 empties taken</div>
+        </div>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;color:#475569;flex-shrink:0;font-family:inherit">Undo</button>
+      </div>
+    
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:13px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="min-width:0">
+          <div style="font-size:14.5px;font-weight:600">Naveed Store</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">✅ Delivered — 5 given, 4 empties taken</div>
+        </div>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;color:#475569;flex-shrink:0;font-family:inherit">Undo</button>
+      </div>
+    
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="min-width:0">
+          <div style="font-size:14.5px;font-weight:600">Ayesha Apartment</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:1px">⏭️ Skipped — nobody home</div>
+        </div>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;color:#475569;flex-shrink:0;font-family:inherit">Undo</button>
+      </div>
+    
+
+    <div style="text-align:center;font-size:11.5px;color:#94a3b8;padding-top:2px">6 more customers below ↓</div>
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Customers<span>1320 × 880</span></h2>
+  <div id="h-b4" class="holder" style="width:1120px;height:747px">
+    <div id="b4" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;display:flex;background:#EEF4FB;color:#152238">
+
+  <div style="width:236px;flex-shrink:0;background:#ffffff;border-right:1px solid #e2e8f0;box-sizing:border-box;padding:20px 14px;display:flex;flex-direction:column;gap:18px">
+    <div style="padding:0 8px">
+      <div style="font-size:23px;font-weight:700;color:#0D2E63;line-height:1">Tahoor<span style="color:#D62027">.</span></div>
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#64748b;margin-top:4px">PREMIUM DRINKING WATER</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">Scheme 33, Karachi</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">📊 Dashboard</a>
+      <a href="Delivery.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🚚 Delivery Sheet</a>
+      <a href="Customers.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:#103A7A;color:#ffffff;font-size:13.5px;font-weight:600">👥 Customers</a>
+      <a href="Khata.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">💰 Khata / Payments</a>
+      <a href="MapView.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🗺️ Map</a>
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">🧾 Expenses</a>
+      <a href="Reports.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">📈 Reports</a>
+      <a href="Settings.dc.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#475569;font-size:13.5px;font-weight:500">⚙️ Settings</a>
+    </div>
+    <div style="margin-top:auto;padding:0 8px">
+      <span style="display:inline-block;background:#d1fae5;color:#047857;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">Admin</span>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px">owner@tahoor.pk</div>
+    </div>
+  </div>
+
+  <div style="flex-grow:1;box-sizing:border-box;padding:26px 28px;display:flex;flex-direction:column;gap:16px;min-width:0">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="font-size:25px;font-weight:700">Customers (124)</div>
+      <button type="button" style="background:#103A7A;color:#ffffff;border:0;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:9px;font-family:inherit">+ Add customer</button>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <input type="search" aria-label="Search customers" placeholder="🔍  Search name, phone, house no…" style="flex-grow:1;border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#1e293b">
+      <select aria-label="Filter by society" style="border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#1e293b">
+        <option>All societies</option>
+        <option>Incholi Society</option>
+        <option>KU Society</option>
+        <option>Quetta Town</option>
+        <option>PS Society</option>
+      </select>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px">
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Shahid Bhai
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">R-123, Sector 5 · Incholi Society</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 4</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 9,600</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Dr. Farhan
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">B-45, Block 2 · KU Society</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 3</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 7,200</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Naveed Store
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">Shop 7, Main Road · Quetta Town</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 9</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 6,800</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Ayesha Apartment
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">Flat 302, Al-Noor · PS Society</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 2</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 5,400</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Imran Sahab
+              
+                <span style="background:#f1f5f9;color:#64748b;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px">paused</span>
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">A-9, Street 4 · Saadi Town</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 2</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 4,900</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Hassan Clinic
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">Plot 18, Commercial · Incholi Society</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 6</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#b45309;margin-top:1px">Rs 1,200</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Mrs. Kiran
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">C-77, Sector 3 · KU Society</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 2</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#047857;margin-top:1px">Rs 0</div>
+            </div>
+          </div>
+        </a>
+      
+        <a href="CustomerDetail.dc.html" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#1e293b">
+          <div style="min-width:0">
+            <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px">
+              Zubair Traders
+              
+            </div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px">Office 2, Plaza · Quetta Town</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:26px;flex-shrink:0">
+            <div style="text-align:right">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Bottles held</div>
+              <div style="font-size:14px;font-weight:600;color:#0369a1;margin-top:1px">🍼 5</div>
+            </div>
+            <div style="text-align:right;width:104px">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8">Balance</div>
+              <div style="font-size:15px;font-weight:700;color:#047857;margin-top:1px">Rs 0</div>
+            </div>
+          </div>
+        </a>
+      
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Customer detail<span>1320 × 880</span></h2>
+  <div id="h-b5" class="holder" style="width:1120px;height:747px">
+    <div id="b5" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div style="font-size:12.5px;color:#64748b"><a href="Customers.dc.html">← Customers</a></div>
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Shahid Bhai</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">R-123, Sector 5 · Incholi Society · 📞 0300-1234567</div>
+    </div>
+    <div style="display:flex;gap:9px;flex-shrink:0">
+      <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:9px;padding:11px 17px;font-size:13.5px;font-weight:600;font-family:inherit">💬 WhatsApp bill</button>
+      <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:11px 17px;font-size:13.5px;font-weight:600;color:#475569;font-family:inherit">✏️ Edit</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px">
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Balance (udhaar)</div>
+      <div style="font-size:25px;font-weight:700;color:#b45309;margin-top:5px">Rs 9,600</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles held</div>
+      <div style="font-size:25px;font-weight:700;color:#1C7FD6;margin-top:5px">4 <span style="font-size:13px;color:#94a3b8;font-weight:500">× 19L</span></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Refill rate / deposit</div>
+      <div style="font-size:25px;font-weight:700;margin-top:5px">Rs 90 <span style="font-size:13px;color:#94a3b8;font-weight:500">/ Rs 0 dep.</span></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:15px">
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Last delivery</div>
+      <div style="font-size:25px;font-weight:700;margin-top:5px">9 Dec</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <div style="width:430px;flex-shrink:0;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px">
+        <div style="font-size:14.5px;font-weight:600">Receive payment</div>
+        <div style="display:flex;gap:8px;margin-top:11px">
+          <input type="number" aria-label="Amount in rupees" placeholder="Amount (Rs)" style="flex-grow:1;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          <select aria-label="Payment method" style="border:1px solid #cbd5e1;border-radius:9px;padding:10px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+            <option>Cash</option>
+            <option>JazzCash</option>
+            <option>EasyPaisa</option>
+            <option>Bank</option>
+          </select>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;font-family:inherit">Save</button>
+        </div>
+        <button type="button" style="background:none;border:0;padding:0;margin-top:10px;font-size:11.5px;font-weight:700;color:#103A7A;font-family:inherit">Fill full balance (Rs 9,600)</button>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;flex-grow:1">
+        <div style="font-size:14.5px;font-weight:600">Payments received</div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <div style="font-size:12.5px;color:#475569">1 Dec 2026</div>
+            <div style="font-size:11.5px;color:#94a3b8">JazzCash</div>
+            <div style="font-size:13.5px;font-weight:700;color:#047857">Rs 5,000</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <div style="font-size:12.5px;color:#475569">18 Nov 2026</div>
+            <div style="font-size:11.5px;color:#94a3b8">Cash</div>
+            <div style="font-size:13.5px;font-weight:700;color:#047857">Rs 3,600</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <div style="font-size:12.5px;color:#475569">2 Nov 2026</div>
+            <div style="font-size:11.5px;color:#94a3b8">Cash</div>
+            <div style="font-size:13.5px;font-weight:700;color:#047857">Rs 4,500</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <div style="font-size:12.5px;color:#475569">15 Oct 2026</div>
+            <div style="font-size:11.5px;color:#94a3b8">EasyPaisa</div>
+            <div style="font-size:13.5px;font-weight:700;color:#047857">Rs 2,700</div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <div style="font-size:12.5px;color:#475569">1 Oct 2026</div>
+            <div style="font-size:11.5px;color:#94a3b8">Cash</div>
+            <div style="font-size:13.5px;font-weight:700;color:#047857">Rs 5,400</div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div style="flex-grow:1;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;min-width:0">
+      <div style="font-size:14.5px;font-weight:600">Delivery history</div>
+      <div style="display:flex;padding:9px 0 7px;border-bottom:1px solid #e2e8f0;margin-top:6px">
+        <div style="flex-grow:1;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Date</div>
+        <div style="width:90px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Given</div>
+        <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Empties</div>
+        <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Amount</div>
+      </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">9 Dec 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">6 Dec 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">1</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">4 Dec 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">3</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">3</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 270</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">2 Dec 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">29 Nov 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">27 Nov 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">25 Nov 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">3</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 270</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">22 Nov 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;font-size:12.5px">20 Nov 2026</div>
+          <div style="width:90px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px">2</div>
+          <div style="width:110px;text-align:right;font-size:12.5px;font-weight:600">Rs 180</div>
+        </div>
+      
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Add customer — all fields<span>1320 × 880</span></h2>
+  <div id="h-b6" class="holder" style="width:1120px;height:747px">
+    <div id="b6" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:24px 30px;display:flex;flex-direction:column;gap:14px">
+
+  <div>
+    <div style="font-size:12.5px;color:#64748b"><a href="Customers.dc.html">← Customers</a></div>
+    <div style="font-size:24px;font-weight:700;margin-top:5px">Add customer</div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <!-- Left: fields -->
+    <div style="flex-grow:1;display:flex;flex-direction:column;gap:13px;min-width:0">
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:12px">Who they are</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:13px">
+          <div>
+            <label for="f-name" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Customer name *</label>
+            <input id="f-name" type="text" placeholder="e.g. Shahid Bhai" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-phone" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Phone (for WhatsApp bill)</label>
+            <input id="f-phone" type="tel" placeholder="0300-1234567" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-society" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Society *</label>
+            <select id="f-society" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Incholi Society</option>
+              <option>KU Society</option>
+              <option>Quetta Town</option>
+              <option>PS Society</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-house" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">House no. / address</label>
+            <input id="f-house" type="text" placeholder="e.g. R-123, Sector 5" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:12px">Water &amp; money</div>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:13px">
+          <div>
+            <label for="f-rate" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Rate per 19L (Rs)</label>
+            <input id="f-rate" type="number" value="90" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-usual" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Usual bottles</label>
+            <input id="f-usual" type="number" value="2" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-dep" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Security deposit (Rs)</label>
+            <input id="f-dep" type="number" value="0" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+        <div style="margin-top:13px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:6px">Delivery days</div>
+          <div style="display:flex;gap:7px">
+            
+              <button type="button" style="border:1px solid #103A7A;background:#103A7A;color:#ffffff;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Mon</button>
+            
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;color:#64748b;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Tue</button>
+            
+              <button type="button" style="border:1px solid #103A7A;background:#103A7A;color:#ffffff;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Wed</button>
+            
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;color:#64748b;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Thu</button>
+            
+              <button type="button" style="border:1px solid #103A7A;background:#103A7A;color:#ffffff;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Fri</button>
+            
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;color:#64748b;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Sat</button>
+            
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;color:#64748b;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">Sun</button>
+            
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:13px;margin-top:13px">
+          <div>
+            <label for="f-status" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Status</label>
+            <select id="f-status" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Active</option>
+              <option>Paused (out of city)</option>
+              <option>Left / closed</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-note" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Note (optional)</label>
+            <input id="f-note" type="text" placeholder="e.g. call before coming" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:11px">
+        <button type="button" style="flex-grow:1;background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:700;font-family:inherit">Add customer</button>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:13px 24px;font-size:14px;font-weight:600;color:#475569;font-family:inherit">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Right: map pin -->
+    <div style="width:420px;flex-shrink:0;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="font-size:13.5px;font-weight:700">House location</div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:3px">Tap the house on the map — that is the whole pinning step</div>
+
+      <div style="position:relative;flex-grow:1;margin-top:12px;border:1px solid #d7e3f0;border-radius:10px;overflow:hidden;background:#eaf1e6;min-height:0">
+        <div style="position:absolute;left:0;right:0;top:86px;height:13px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+        <div style="position:absolute;left:0;right:0;top:230px;height:18px;background:#fdf6d8;border-top:1px solid #e6dcae;border-bottom:1px solid #e6dcae"></div>
+        <div style="position:absolute;top:0;bottom:0;left:120px;width:13px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+        <div style="position:absolute;top:0;bottom:0;left:268px;width:18px;background:#fdf6d8;border-left:1px solid #e6dcae;border-right:1px solid #e6dcae"></div>
+        <div style="position:absolute;left:18px;top:26px;font-size:10.5px;font-weight:700;color:#7a8a72;letter-spacing:.04em">INCHOLI SOCIETY</div>
+        <div style="position:absolute;left:176px;top:142px;width:21px;height:21px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D62027;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,.32)"></div>
+        <div style="position:absolute;left:14px;bottom:8px;font-size:9.5px;color:#64748b;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px">© OpenStreetMap — free, no API key</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <span style="font-size:11.5px;color:#047857;font-weight:600">Pinned ✓ (24.93841, 67.12507)</span>
+        <button type="button" style="background:none;border:0;padding:0;font-size:11.5px;font-weight:700;color:#D62027;font-family:inherit">Remove pin</button>
+      </div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:7px;line-height:1.55">Optional — a customer without a pin still works everywhere, they just will not show on the map.</div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Khata / Payments<span>1320 × 880</span></h2>
+  <div id="h-b7" class="holder" style="width:1120px;height:747px">
+    <div id="b7" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Khata / Payments</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">Who owes what, and how long it has been pending</div>
+    </div>
+    <div style="display:flex;gap:12px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:11px;padding:11px 17px;text-align:right">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total to collect</div>
+        <div style="font-size:20px;font-weight:700;color:#b45309;margin-top:2px">Rs 86,400</div>
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:11px;padding:11px 17px;text-align:right">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Received this month</div>
+        <div style="font-size:20px;font-weight:700;color:#047857;margin-top:2px">Rs 104,000</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px">
+    <input type="search" aria-label="Search customer" placeholder="🔍  Search customer…" style="flex-grow:1;border:1px solid #cbd5e1;border-radius:9px;padding:11px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+    <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:11px 18px;font-size:13px;font-weight:600;font-family:inherit">Showing dues only</button>
+    <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:11px 18px;font-size:13px;font-weight:600;color:#475569;font-family:inherit">📤 Send all reminders</button>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;flex-grow:1;overflow:hidden;min-height:0">
+    <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #e2e8f0;background:#f8fafc">
+      <div style="flex-grow:1;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Customer</div>
+      <div style="width:150px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Society</div>
+      <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Billed</div>
+      <div style="width:110px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Paid</div>
+      <div style="width:120px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Balance</div>
+      <div style="width:190px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Action</div>
+    </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Shahid Bhai</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 38 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">Incholi Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 24,300</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 14,700</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 9,600</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Dr. Farhan</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 31 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">KU Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 19,800</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 12,600</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 7,200</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Naveed Store</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 27 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">Quetta Town</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 41,400</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 34,600</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 6,800</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Ayesha Apartment</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 22 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">PS Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 16,200</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 10,800</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 5,400</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Imran Sahab</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 19 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">Saadi Town</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 13,500</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 8,600</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 4,900</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Hassan Clinic</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 11 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">Incholi Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 28,800</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 27,600</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 1,200</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Bilal Residence</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">pending 8 days</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">KU Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 9,900</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 9,000</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#b45309">Rs 900</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Mrs. Kiran</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">cleared 1 Dec</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">KU Society</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 10,800</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 10,800</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#047857">Rs 0</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #f1f5f9">
+        <div style="flex-grow:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">Zubair Traders</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:1px">cleared 3 Dec</div>
+        </div>
+        <div style="width:150px;font-size:12px;color:#64748b">Quetta Town</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 22,500</div>
+        <div style="width:110px;text-align:right;font-size:12.5px;color:#475569">Rs 22,500</div>
+        <div style="width:120px;text-align:right;font-size:14px;font-weight:700;color:#047857">Rs 0</div>
+        <div style="width:190px;display:flex;gap:7px;justify-content:flex-end">
+          <button type="button" style="background:#059669;color:#ffffff;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;font-family:inherit">💬</button>
+          <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit">Receive</button>
+        </div>
+      </div>
+    
+  </div>
+
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Map — Scheme 33<span>1320 × 880</span></h2>
+  <div id="h-b8" class="holder" style="width:1120px;height:747px">
+    <div id="b8" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Customer Map</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">118 houses pinned · 6 still without a pin</div>
+    </div>
+    <select aria-label="Filter by society" style="border:1px solid #cbd5e1;border-radius:9px;padding:11px 15px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+      <option>All societies</option>
+      <option>Incholi Society</option>
+      <option>KU Society</option>
+      <option>Quetta Town</option>
+      <option>PS Society</option>
+    </select>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <!-- Map canvas -->
+    <div style="flex-grow:1;position:relative;border:1px solid #d7e3f0;border-radius:12px;overflow:hidden;background:#e8f0e4;min-width:0">
+      <!-- stylised street grid standing in for the OpenStreetMap tiles -->
+      <div style="position:absolute;inset:0;background:#eaf1e6"></div>
+      <div style="position:absolute;left:0;right:0;top:120px;height:16px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+      <div style="position:absolute;left:0;right:0;top:330px;height:22px;background:#fdf6d8;border-top:1px solid #e6dcae;border-bottom:1px solid #e6dcae"></div>
+      <div style="position:absolute;left:0;right:0;top:530px;height:14px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+      <div style="position:absolute;top:0;bottom:0;left:180px;width:16px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+      <div style="position:absolute;top:0;bottom:0;left:450px;width:22px;background:#fdf6d8;border-left:1px solid #e6dcae;border-right:1px solid #e6dcae"></div>
+      <div style="position:absolute;top:0;bottom:0;left:690px;width:14px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+
+      <div style="position:absolute;left:36px;top:46px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">INCHOLI SOCIETY</div>
+      <div style="position:absolute;left:230px;top:200px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">KU SOCIETY</div>
+      <div style="position:absolute;left:510px;top:420px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">QUETTA TOWN</div>
+      <div style="position:absolute;left:230px;top:600px;font-size:11px;font-weight:700;color:#7a8a72;letter-spacing:.04em">PS SOCIETY</div>
+
+      <!-- pins -->
+      
+        <div style="position:absolute;left:70px;top:70px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d97706;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:120px;top:160px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:250px;top:90px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D62027;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:330px;top:150px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:95px;top:250px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:280px;top:255px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d97706;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:390px;top:300px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:520px;top:180px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:560px;top:390px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d97706;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:640px;top:300px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:300px;top:470px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D62027;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:160px;top:520px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:430px;top:560px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d97706;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:600px;top:520px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:210px;top:640px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+        <div style="position:absolute;left:500px;top:650px;width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d97706;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></div>
+      
+
+      <!-- open popup -->
+      <div style="position:absolute;left:286px;top:118px;width:208px;background:#ffffff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:12px">
+        <div style="font-size:13.5px;font-weight:700">Shahid Bhai</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px">R-123, Sector 5</div>
+        <div style="font-size:11px;color:#94a3b8;font-style:italic">Incholi Society</div>
+        <div style="font-size:11.5px;margin-top:7px;color:#475569">Bottles held: <strong>4</strong></div>
+        <div style="font-size:11.5px;color:#b45309;font-weight:600">Balance: Rs 9,600</div>
+        <div style="font-size:11.5px;margin-top:7px"><a href="CustomerDetail.dc.html">Open customer →</a></div>
+      </div>
+
+      <div style="position:absolute;left:14px;bottom:10px;font-size:9.5px;color:#64748b;background:rgba(255,255,255,.82);padding:2px 6px;border-radius:4px">© OpenStreetMap contributors — free, no API key</div>
+    </div>
+
+    <!-- Side panel -->
+    <div style="width:310px;flex-shrink:0;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:600">Pin colour</div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:11px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#047857;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Paid up</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#d97706;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Udhaar pending</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+          <span style="width:13px;height:13px;border-radius:50%;background:#D62027;flex-shrink:0"></span>
+          <span style="font-size:12.5px;color:#475569">Over Rs 5,000 / 30 days</span>
+        </div>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:13.5px;font-weight:600">Houses by society</div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Incholi Society</span>
+            <span style="font-size:12.5px;font-weight:700">34</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">KU Society</span>
+            <span style="font-size:12.5px;font-weight:700">28</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Quetta Town</span>
+            <span style="font-size:12.5px;font-weight:700">22</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">PS Society</span>
+            <span style="font-size:12.5px;font-weight:700">17</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Saadi Town</span>
+            <span style="font-size:12.5px;font-weight:700">11</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Scheme 33 — Other</span>
+            <span style="font-size:12.5px;font-weight:700">6</span>
+          </div>
+        
+      </div>
+
+      <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px">
+        <div style="font-size:12.5px;font-weight:700;color:#9a3412">How a house gets pinned</div>
+        <div style="font-size:11.5px;color:#9a3412;margin-top:5px;line-height:1.55">Open the customer → Edit → tap their house on the small map. No GPS or address lookup needed.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Reports & analytics<span>1320 × 880</span></h2>
+  <div id="h-b9" class="holder" style="width:1120px;height:747px">
+    <div id="b9" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:15px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div>
+      <div style="font-size:25px;font-weight:700">Reports</div>
+      <div style="font-size:13px;color:#64748b;margin-top:3px">December 2026</div>
+    </div>
+    <div style="display:flex;gap:9px">
+      <input type="month" aria-label="Month" value="2026-12" style="border:1px solid #cbd5e1;border-radius:9px;padding:10px 13px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+      <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;color:#475569;font-family:inherit">⬇ Export</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:13px">
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles delivered</div>
+      <div style="font-size:24px;font-weight:700;color:#1C7FD6;margin-top:4px">1,642</div>
+      <div style="font-size:11px;color:#047857;margin-top:2px">▲ 9% vs November</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total collected</div>
+      <div style="font-size:24px;font-weight:700;color:#047857;margin-top:4px">Rs 104,000</div>
+      <div style="font-size:11px;color:#047857;margin-top:2px">▲ 4% vs November</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Total udhaar</div>
+      <div style="font-size:24px;font-weight:700;color:#b45309;margin-top:4px">Rs 86,400</div>
+      <div style="font-size:11px;color:#b45309;margin-top:2px">▲ Rs 6,200 this month</div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:14px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Bottles not returned</div>
+      <div style="font-size:24px;font-weight:700;color:#D62027;margin-top:4px">247</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:2px">12 pending over 30 days</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:15px;flex-grow:1;min-height:0">
+
+    <div style="flex-grow:1;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:17px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column">
+      <div style="font-size:14.5px;font-weight:600">Collected vs udhaar added — last 6 months</div>
+      <div style="display:flex;gap:18px;margin-top:9px">
+        <span style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569"><span style="width:11px;height:11px;border-radius:3px;background:#047857"></span>Collected</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#475569"><span style="width:11px;height:11px;border-radius:3px;background:#f59e0b"></span>New udhaar</span>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:22px;flex-grow:1;margin-top:14px;border-bottom:1px solid #e2e8f0;padding-bottom:2px">
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:191px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:154px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Jul</div>
+          </div>
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:202px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:165px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Aug</div>
+          </div>
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:187px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:178px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Sep</div>
+          </div>
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:211px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:172px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Oct</div>
+          </div>
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:217px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:191px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Nov</div>
+          </div>
+        
+          <div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:7px">
+            <div style="display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center">
+              <div style="width:28px;background:#047857;border-radius:4px 4px 0 0;height:226px"></div>
+              <div style="width:28px;background:#f59e0b;border-radius:4px 4px 0 0;height:204px"></div>
+            </div>
+            <div style="font-size:11px;color:#94a3b8">Dec</div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div style="width:350px;flex-shrink:0;display:flex;flex-direction:column;gap:15px">
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:14px;font-weight:600">Top customers by bottles</div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Naveed Store</span>
+            <span style="font-size:12.5px;font-weight:700">184 bottles</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Hassan Clinic</span>
+            <span style="font-size:12.5px;font-weight:700">132 bottles</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Zubair Traders</span>
+            <span style="font-size:12.5px;font-weight:700">118 bottles</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Al-Noor Flats</span>
+            <span style="font-size:12.5px;font-weight:700">96 bottles</span>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9">
+            <span style="font-size:12.5px;color:#475569">Shahid Bhai</span>
+            <span style="font-size:12.5px;font-weight:700">74 bottles</span>
+          </div>
+        
+      </div>
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;flex-grow:1">
+        <div style="font-size:14px;font-weight:600">Deliveries by society</div>
+        
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>Incholi Society</span><span style="font-weight:700">468</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:100%"></div>
+            </div>
+          </div>
+        
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>KU Society</span><span style="font-weight:700">392</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:84%"></div>
+            </div>
+          </div>
+        
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>Quetta Town</span><span style="font-weight:700">310</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:66%"></div>
+            </div>
+          </div>
+        
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>PS Society</span><span style="font-weight:700">243</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:52%"></div>
+            </div>
+          </div>
+        
+          <div style="padding:7px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+              <span>Saadi Town</span><span style="font-weight:700">149</span>
+            </div>
+            <div style="height:7px;border-radius:4px;background:#e2e8f0;margin-top:4px;overflow:hidden">
+              <div style="height:7px;background:#1C7FD6;width:32%"></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Settings — users & areas<span>1320 × 880</span></h2>
+  <div id="h-b10" class="holder" style="width:1120px;height:747px">
+    <div id="b10" class="frame" style="width:1320px;height:880px;transform:scale(0.8485)">
+
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:26px 30px;display:flex;flex-direction:column;gap:16px">
+
+  <div>
+    <div style="font-size:25px;font-weight:700">Settings</div>
+    <div style="font-size:13px;color:#64748b;margin-top:3px">Only admin accounts can open this screen</div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <!-- Users -->
+    <div style="flex-grow:1;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:18px;box-sizing:border-box;min-width:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:15px;font-weight:700">Users &amp; access</div>
+        <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:600;font-family:inherit">+ Invite user</button>
+      </div>
+
+      <div style="display:flex;padding:12px 0 8px;border-bottom:1px solid #e2e8f0;margin-top:10px">
+        <div style="flex-grow:1;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Email</div>
+        <div style="width:150px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Role</div>
+        <div style="width:120px;text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b">Change</div>
+      </div>
+
+      
+        <div style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600">Plant owner</div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-top:1px">owner@tahoor.pk</div>
+          </div>
+          <div style="width:150px">
+            <span style="display:inline-block;background:#d1fae5;color:#047857;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px">Admin</span>
+          </div>
+          <div style="width:120px;text-align:right">
+            <select aria-label="Change role" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Admin</option>
+              <option>View only</option>
+            </select>
+          </div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600">Delivery supervisor</div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-top:1px">supervisor@tahoor.pk</div>
+          </div>
+          <div style="width:150px">
+            <span style="display:inline-block;background:#d1fae5;color:#047857;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px">Admin</span>
+          </div>
+          <div style="width:120px;text-align:right">
+            <select aria-label="Change role" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Admin</option>
+              <option>View only</option>
+            </select>
+          </div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600">Manager (reports)</div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-top:1px">manager@tahoor.pk</div>
+          </div>
+          <div style="width:150px">
+            <span style="display:inline-block;background:#e2e8f0;color:#475569;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px">View only</span>
+          </div>
+          <div style="width:120px;text-align:right">
+            <select aria-label="Change role" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Admin</option>
+              <option>View only</option>
+            </select>
+          </div>
+        </div>
+      
+        <div style="display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f1f5f9">
+          <div style="flex-grow:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:600">Accountant</div>
+            <div style="font-size:11.5px;color:#94a3b8;margin-top:1px">accounts@tahoor.pk</div>
+          </div>
+          <div style="width:150px">
+            <span style="display:inline-block;background:#e2e8f0;color:#475569;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px">View only</span>
+          </div>
+          <div style="width:120px;text-align:right">
+            <select aria-label="Change role" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Admin</option>
+              <option>View only</option>
+            </select>
+          </div>
+        </div>
+      
+
+      <div style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:13px">
+        <div style="font-size:12.5px;font-weight:700">What each role can do</div>
+        <div style="display:flex;gap:22px;margin-top:9px">
+          <div style="flex-grow:1">
+            <div style="font-size:11.5px;font-weight:700;color:#047857">Admin</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:4px;line-height:1.6">Add and edit customers · mark deliveries · receive payments · record expenses · manage societies and users</div>
+          </div>
+          <div style="flex-grow:1">
+            <div style="font-size:11.5px;font-weight:700;color:#475569">View only</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:4px;line-height:1.6">Open every screen and see every number · export reports · cannot add, edit or delete anything</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Societies -->
+    <div style="width:400px;flex-shrink:0;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:18px;box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="font-size:15px;font-weight:700">Societies in Scheme 33</div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:3px">Add or rename any time — no developer needed</div>
+
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <input type="text" aria-label="New society name" placeholder="e.g. Gulshan-e-Maymar" style="flex-grow:1;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:12.5px;font-family:inherit;color:#152238">
+        <button type="button" style="background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:10px 15px;font-size:12.5px;font-weight:600;font-family:inherit">+ Add</button>
+      </div>
+
+      <div style="margin-top:12px;flex-grow:1">
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">Incholi Society</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">34 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">KU Society</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">28 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">Quetta Town</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">22 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">PS Society</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">17 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">Saadi Town</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">11 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9">
+            <div>
+              <div style="font-size:13px;font-weight:600">Scheme 33 — Other</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:1px">6 customers</div>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#475569;font-family:inherit">Rename</button>
+              <button type="button" style="border:1px solid #fecaca;background:#ffffff;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:600;color:#b91c1c;font-family:inherit">Delete</button>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+  </div>
+</section>
+<footer>
+  Tahoor RO Plant management system — wireframes for review, December 2026.<br>
+  To save as PDF: open this file in Chrome, press Ctrl+P (Cmd+P on Mac), choose "Save as PDF", landscape.
+</footer>
+</body>
+</html>

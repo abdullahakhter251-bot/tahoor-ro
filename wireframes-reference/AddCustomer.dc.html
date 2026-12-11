@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add customer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#103A7A;text-decoration:none}a:hover{color:#0D2E63}
+</style>
+</helmet>
+
+<div style="width:1320px;height:880px;box-sizing:border-box;background:#EEF4FB;color:#152238;padding:24px 30px;display:flex;flex-direction:column;gap:14px">
+
+  <div>
+    <div style="font-size:12.5px;color:#64748b"><a href="Customers.dc.html">← Customers</a></div>
+    <div style="font-size:24px;font-weight:700;margin-top:5px">Add customer</div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-grow:1;min-height:0">
+
+    <!-- Left: fields -->
+    <div style="flex-grow:1;display:flex;flex-direction:column;gap:13px;min-width:0">
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:12px">Who they are</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:13px">
+          <div>
+            <label for="f-name" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Customer name *</label>
+            <input id="f-name" type="text" placeholder="e.g. Shahid Bhai" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-phone" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Phone (for WhatsApp bill)</label>
+            <input id="f-phone" type="tel" placeholder="0300-1234567" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-society" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Society *</label>
+            <select id="f-society" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Incholi Society</option>
+              <option>KU Society</option>
+              <option>Quetta Town</option>
+              <option>PS Society</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-house" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">House no. / address</label>
+            <input id="f-house" type="text" placeholder="e.g. R-123, Sector 5" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:12px">Water &amp; money</div>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:13px">
+          <div>
+            <label for="f-rate" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Rate per 19L (Rs)</label>
+            <input id="f-rate" type="number" value="90" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-usual" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Usual bottles</label>
+            <input id="f-usual" type="number" value="2" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+          <div>
+            <label for="f-dep" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Security deposit (Rs)</label>
+            <input id="f-dep" type="number" value="0" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+        <div style="margin-top:13px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:6px">Delivery days</div>
+          <div style="display:flex;gap:7px">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+              <button type="button" style="border:1px solid {{d.border}};background:{{d.bg}};color:{{d.fg}};border-radius:9px;padding:9px 15px;font-size:12.5px;font-weight:700;font-family:inherit">{{d.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:13px;margin-top:13px">
+          <div>
+            <label for="f-status" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Status</label>
+            <select id="f-status" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;background:#ffffff;color:#152238">
+              <option>Active</option>
+              <option>Paused (out of city)</option>
+              <option>Left / closed</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-note" style="display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:5px">Note (optional)</label>
+            <input id="f-note" type="text" placeholder="e.g. call before coming" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:#152238">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:11px">
+        <button type="button" style="flex-grow:1;background:#103A7A;color:#ffffff;border:0;border-radius:9px;padding:13px;font-size:14px;font-weight:700;font-family:inherit">Add customer</button>
+        <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:9px;padding:13px 24px;font-size:14px;font-weight:600;color:#475569;font-family:inherit">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Right: map pin -->
+    <div style="width:420px;flex-shrink:0;background:#ffffff;border:1px solid #d7e3f0;border-radius:12px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="font-size:13.5px;font-weight:700">House location</div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:3px">Tap the house on the map — that is the whole pinning step</div>
+
+      <div style="position:relative;flex-grow:1;margin-top:12px;border:1px solid #d7e3f0;border-radius:10px;overflow:hidden;background:#eaf1e6;min-height:0">
+        <div style="position:absolute;left:0;right:0;top:86px;height:13px;background:#ffffff;border-top:1px solid #d9e2d4;border-bottom:1px solid #d9e2d4"></div>
+        <div style="position:absolute;left:0;right:0;top:230px;height:18px;background:#fdf6d8;border-top:1px solid #e6dcae;border-bottom:1px solid #e6dcae"></div>
+        <div style="position:absolute;top:0;bottom:0;left:120px;width:13px;background:#ffffff;border-left:1px solid #d9e2d4;border-right:1px solid #d9e2d4"></div>
+        <div style="position:absolute;top:0;bottom:0;left:268px;width:18px;background:#fdf6d8;border-left:1px solid #e6dcae;border-right:1px solid #e6dcae"></div>
+        <div style="position:absolute;left:18px;top:26px;font-size:10.5px;font-weight:700;color:#7a8a72;letter-spacing:.04em">INCHOLI SOCIETY</div>
+        <div style="position:absolute;left:176px;top:142px;width:21px;height:21px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D62027;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,.32)"></div>
+        <div style="position:absolute;left:14px;bottom:8px;font-size:9.5px;color:#64748b;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px">© OpenStreetMap — free, no API key</div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <span style="font-size:11.5px;color:#047857;font-weight:600">Pinned ✓ (24.93841, 67.12507)</span>
+        <button type="button" style="background:none;border:0;padding:0;font-size:11.5px;font-weight:700;color:#D62027;font-family:inherit">Remove pin</button>
+      </div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:7px;line-height:1.55">Optional — a customer without a pin still works everywhere, they just will not show on the map.</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = ["Mon", "Wed", "Fri"];
+    return {
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => ({
+        label: d,
+        bg: on.indexOf(d) >= 0 ? "#103A7A" : "#ffffff",
+        fg: on.indexOf(d) >= 0 ? "#ffffff" : "#64748b",
+        border: on.indexOf(d) >= 0 ? "#103A7A" : "#cbd5e1"
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
