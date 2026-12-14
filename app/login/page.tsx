@@ -32,7 +32,7 @@ export default function LoginPage() {
           <p className="text-sm text-slate-500 mt-2">Sign in to continue</p>
         </div>
         <div>
-          <label className="label">Email</label>
+          <label className="label">User</label>
           <input
             className="input"
             type="email"
@@ -40,6 +40,7 @@ export default function LoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
+            placeholder="Enter your email"
           />
         </div>
         <div>
