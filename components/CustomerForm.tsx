@@ -95,7 +95,12 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
       ? await supabase.from("customers").update(payload).eq("id", customerId)
       : await supabase.from("customers").insert(payload);
     setBusy(false);
-    if (res.error) setError("Could not save. Check internet and try again.");
+    if (res.error)
+      setError(
+        res.error.code === "23505"
+          ? `“${form.name.trim()}” already exists in this society. Add something to tell them apart, like the floor or a name.`
+          : "Could not save. Check internet and try again."
+      );
     else router.push(customerId ? `/customers/${customerId}` : "/customers");
   }
 

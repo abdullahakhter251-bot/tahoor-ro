@@ -91,6 +91,21 @@ INSERT INTO areas (name) VALUES ('Quetta Town') ON CONFLICT (name) DO NOTHING;
 -- 5. Customers
 -- name = register label (real names to be filled in later)
 -- address = house/plot, floor = ground/1st/2nd/3rd
+--
+-- Re-running this script must not create a second copy of every customer, so
+-- the insert is keyed on (name, area_id). Remove any duplicates an earlier run
+-- already created before the unique index can be built.
+DELETE FROM customers c
+USING customers older
+WHERE c.name = older.name
+  AND c.area_id IS NOT DISTINCT FROM older.area_id
+  AND c.ctid > older.ctid
+  AND NOT EXISTS (SELECT 1 FROM deliveries d WHERE d.customer_id = c.id)
+  AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.customer_id = c.id);
+
+CREATE UNIQUE INDEX IF NOT EXISTS customers_name_area_uniq
+  ON customers (name, area_id);
+
 DO $$
 DECLARE
   qt_id uuid;
@@ -229,9 +244,11 @@ BEGIN
     ('Empire 1st (a)',   '0334-3489256', 'Empire', '1st',    qt_id,  80,  3, 'monthly', NULL),
     ('Empire 1st (b)',   '0314-3673322', 'Empire', '1st',    qt_id,  80,  3, 'coupon',  'Second entry on same floor'),
     ('Empire 2nd',       NULL,           'Empire', '2nd',    qt_id,  80,  4, 'coupon',  NULL),
-    ('Empire 3rd',       '0310-3142758', 'Empire', '3rd',    qt_id,  80,  2, 'cash',    NULL);
+    ('Empire 3rd',       '0310-3142758', 'Empire', '3rd',    qt_id,  80,  2, 'cash',    NULL)
+  ON CONFLICT (name, area_id) DO NOTHING;
 
-  RAISE NOTICE 'Quetta Town customers inserted.';
+  RAISE NOTICE 'Quetta Town customers: % now on file.',
+    (SELECT count(*) FROM customers WHERE area_id = qt_id);
 END $$;
 
 NOTIFY pgrst, 'reload schema';
