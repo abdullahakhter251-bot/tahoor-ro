@@ -2,8 +2,27 @@
 import { useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { getSupabase } from "@/lib/supabase";
-import { todayStr, dayKeyOf, niceDate, floorLabel } from "@/lib/format";
+import { todayStr, dayKeyOf, niceDate, floorLabel, rs } from "@/lib/format";
 import { useCanEdit, ViewerNotice } from "@/lib/role";
+
+type Settlement =
+  | { mode: "monthly" }
+  | { mode: "cash"; cash: number }
+  | { mode: "coupon"; serials: string[]; book: any };
+
+// Serials in a book run consecutively from serial_from, so the next unused one
+// follows from how many have already come back.
+function nextSerials(book: any, howMany: number): string[] {
+  const start = Number(book.serial_from);
+  if (!Number.isFinite(start)) return [];
+  const out: string[] = [];
+  for (let i = 0; i < howMany; i++) {
+    const n = start + book.used_coupons + i;
+    if (n > Number(book.serial_to)) break;
+    out.push(String(n));
+  }
+  return out;
+}
 
 export default function DeliveryPage() {
   const canEdit = useCanEdit();
@@ -14,21 +33,33 @@ export default function DeliveryPage() {
   const [customers, setCustomers] = useState<any[]>([]);
   const [areas, setAreas] = useState<any[]>([]);
   const [done, setDone] = useState<Record<string, any>>({});
+  const [books, setBooks] = useState<Record<string, any[]>>({});
   const [loading, setLoading] = useState(true);
 
   async function load() {
     setLoading(true);
     const supabase = getSupabase();
-    const [c, a, d] = await Promise.all([
+    const [c, a, d, b] = await Promise.all([
       supabase.from("customers").select("*").eq("status", "active").order("name"),
       supabase.from("areas").select("*").order("name"),
       supabase.from("deliveries").select("*").eq("date", date),
+      supabase.from("coupon_books").select("*").eq("status", "active"),
     ]);
     setCustomers((c.data as any) || []);
     setAreas((a.data as any) || []);
     const byCustomer: Record<string, any> = {};
     (d.data || []).forEach((r: any) => (byCustomer[r.customer_id] = r));
     setDone(byCustomer);
+    const booksByCustomer: Record<string, any[]> = {};
+    (b.data || []).forEach((r: any) => {
+      (booksByCustomer[r.customer_id] ||= []).push(r);
+    });
+    // Oldest book first so the coupons a customer bought earliest get used up
+    // before they expire.
+    Object.values(booksByCustomer).forEach((list) =>
+      list.sort((x, y) => x.sold_on.localeCompare(y.sold_on))
+    );
+    setBooks(booksByCustomer);
     setLoading(false);
   }
 
@@ -69,7 +100,8 @@ export default function DeliveryPage() {
     customer: any,
     status: "delivered" | "skipped",
     given: number,
-    taken: number
+    taken: number,
+    settle?: Settlement
   ) {
     const supabase = getSupabase();
     const existing = done[customer.id];
@@ -81,10 +113,55 @@ export default function DeliveryPage() {
       unit_price: customer.bottle_rate,
       status,
     };
+
+    let deliveryId = existing?.id as string | undefined;
     if (existing) {
       await supabase.from("deliveries").update(row).eq("id", existing.id);
     } else {
-      await supabase.from("deliveries").insert(row);
+      const { data } = await supabase.from("deliveries").insert(row).select().single();
+      deliveryId = data?.id;
+    }
+
+    if (status === "delivered" && settle) {
+      if (settle.mode === "cash" && settle.cash > 0) {
+        await supabase.from("payments").insert({
+          customer_id: customer.id,
+          amount: settle.cash,
+          method: "cash",
+          date,
+          note: `Cash on delivery (${given} bottle${given === 1 ? "" : "s"})`,
+        });
+      }
+
+      if (settle.mode === "coupon" && settle.serials.length) {
+        const book = settle.book;
+        await supabase.from("coupon_redemptions").insert(
+          settle.serials.map((s) => ({
+            book_id: book.id,
+            customer_id: customer.id,
+            delivery_id: deliveryId ?? null,
+            serial: s,
+            date,
+          }))
+        );
+        const used = book.used_coupons + settle.serials.length;
+        await supabase
+          .from("coupon_books")
+          .update({
+            used_coupons: used,
+            status: used >= book.total_coupons ? "finished" : "active",
+          })
+          .eq("id", book.id);
+        // Coupons were paid for when the book was sold, so the delivery is
+        // settled by recording a payment of equal value against it.
+        await supabase.from("payments").insert({
+          customer_id: customer.id,
+          amount: settle.serials.length * Number(book.rate_per_coupon),
+          method: "coupon",
+          date,
+          note: `Coupons ${settle.serials.join(", ")}`,
+        });
+      }
     }
     load();
   }
@@ -173,6 +250,7 @@ export default function DeliveryPage() {
               area={areaName[c.area_id] || ""}
               record={done[c.id]}
               scheduled={(c.delivery_days || []).includes(dayKey)}
+              books={books[c.id] || []}
               onMark={mark}
               onUndo={undo}
               canEdit={canEdit}
@@ -189,6 +267,7 @@ function DeliveryRow({
   area,
   record,
   scheduled,
+  books,
   onMark,
   onUndo,
   canEdit,
@@ -197,12 +276,40 @@ function DeliveryRow({
   area: string;
   record: any;
   scheduled: boolean;
-  onMark: (c: any, s: "delivered" | "skipped", g: number, t: number) => void;
+  books: any[];
+  onMark: (
+    c: any,
+    s: "delivered" | "skipped",
+    g: number,
+    t: number,
+    settle?: Settlement
+  ) => void;
   onUndo: (c: any) => void;
   canEdit: boolean;
 }) {
   const [given, setGiven] = useState(customer.usual_bottles || 1);
   const [taken, setTaken] = useState(customer.usual_bottles || 1);
+  const [mode, setMode] = useState<string>(customer.payment_type || "cash");
+  const [cash, setCash] = useState("");
+  const [serialText, setSerialText] = useState("");
+
+  const due = given * Number(customer.bottle_rate);
+  const book = books[0];
+  const couponsLeft = book ? book.total_coupons - book.used_coupons : 0;
+
+  // Pre-fill once the bottle count is known; the driver edits only on exceptions.
+  const cashValue = cash === "" ? due : Number(cash);
+  const shortfall = due - cashValue;
+
+  const serials =
+    serialText.trim() === ""
+      ? book
+        ? nextSerials(book, given)
+        : []
+      : serialText
+          .split(/[\s,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
 
   if (record) {
     return (
@@ -251,9 +358,117 @@ function DeliveryRow({
       <div className="flex flex-wrap items-end gap-2">
         <Counter label="Given" value={given} onChange={setGiven} />
         <Counter label="Empties taken" value={taken} onChange={setTaken} />
+        <div className="flex-1 min-w-[150px]">
+          <div className="label">Paying by</div>
+          <select
+            className="input"
+            value={mode}
+            onChange={(e) => setMode(e.target.value)}
+          >
+            <option value="cash">Cash now</option>
+            <option value="monthly">Monthly bill</option>
+            <option value="coupon">Coupon</option>
+            <option value="sarkari">Sarkari</option>
+          </select>
+        </div>
+      </div>
+
+      {mode === "cash" && (
+        <div className="flex flex-wrap items-end gap-3">
+          <div>
+            <div className="label">Cash taken (Rs)</div>
+            <input
+              className="input !w-32"
+              type="number"
+              inputMode="numeric"
+              value={cash}
+              placeholder={String(due)}
+              onChange={(e) => setCash(e.target.value)}
+            />
+          </div>
+          <div className="text-sm pb-2">
+            <div className="text-xs text-slate-400">Bill {rs(due)}</div>
+            {shortfall > 0 ? (
+              <span className="font-bold text-amber-600">
+                Udhaar {rs(shortfall)}
+              </span>
+            ) : shortfall < 0 ? (
+              <span className="font-bold text-blue-600">
+                Advance {rs(-shortfall)}
+              </span>
+            ) : (
+              <span className="font-bold text-emerald-600">Clear ✓</span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {mode === "monthly" && (
+        <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+          No cash today — {rs(due)} added to the monthly bill.
+        </div>
+      )}
+
+      {mode === "sarkari" && (
+        <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+          Sarkari — {rs(due)} billed, no cash collected.
+        </div>
+      )}
+
+      {mode === "coupon" &&
+        (!book ? (
+          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            No coupons left. Sell a new lot on the Coupon Books page, or take cash.
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <div>
+              <div className="label">
+                Coupons collected ({couponsLeft} left in their lot)
+              </div>
+              <input
+                className="input"
+                value={serialText}
+                placeholder={nextSerials(book, given).join(", ") || "serial numbers"}
+                onChange={(e) => setSerialText(e.target.value)}
+              />
+            </div>
+            <div className="text-xs text-slate-500">
+              {serials.length > 0 ? (
+                <>
+                  Taking {serials.length} coupon{serials.length === 1 ? "" : "s"}:{" "}
+                  {serials.join(", ")}
+                  {serials.length !== given && (
+                    <span className="text-amber-600">
+                      {" "}
+                      — {given} bottle{given === 1 ? "" : "s"} given
+                    </span>
+                  )}
+                </>
+              ) : (
+                "Leave blank to use the next serials in order."
+              )}
+            </div>
+          </div>
+        ))}
+
+      <div className="flex flex-wrap items-end gap-2">
         <button
           className="btn-green flex-1 min-w-[120px]"
-          onClick={() => onMark(customer, "delivered", given, taken)}
+          disabled={mode === "coupon" && !book}
+          onClick={() =>
+            onMark(
+              customer,
+              "delivered",
+              given,
+              taken,
+              mode === "cash"
+                ? { mode: "cash", cash: cashValue }
+                : mode === "coupon"
+                ? { mode: "coupon", serials, book }
+                : { mode: "monthly" }
+            )
+          }
         >
           ✅ Delivered
         </button>
