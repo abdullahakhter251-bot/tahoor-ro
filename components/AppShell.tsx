@@ -10,6 +10,7 @@ const NAV = [
   { href: "/delivery", label: "Delivery Sheet", icon: "🚚", adminOnly: false },
   { href: "/customers", label: "Customers", icon: "👥", adminOnly: false },
   { href: "/payments", label: "Khata / Payments", icon: "💰", adminOnly: false },
+  { href: "/coupons", label: "Coupon Books", icon: "🎟️", adminOnly: false },
   { href: "/map", label: "Map", icon: "🗺️", adminOnly: false },
   { href: "/expenses", label: "Expenses", icon: "🧾", adminOnly: false },
   { href: "/reports", label: "Reports", icon: "📈", adminOnly: false },

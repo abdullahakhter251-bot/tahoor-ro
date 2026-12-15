@@ -26,6 +26,7 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
     bottle_rate: 100,
     usual_bottles: 1,
     security_deposit: 0,
+    payment_type: "cash",
     delivery_days: ["mon", "wed", "fri"] as string[],
     status: "active",
     lat: null as number | null,
@@ -53,6 +54,7 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
             bottle_rate: Number(data.bottle_rate),
             usual_bottles: data.usual_bottles,
             security_deposit: Number(data.security_deposit),
+            payment_type: data.payment_type || "cash",
             delivery_days: data.delivery_days || [],
             status: data.status,
             lat: data.lat,
@@ -249,6 +251,19 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
               onChange={(e) => set("security_deposit", Number(e.target.value))}
             />
           </div>
+        </div>
+        <div>
+          <label className="label">How they pay</label>
+          <select
+            className="input"
+            value={form.payment_type}
+            onChange={(e) => set("payment_type", e.target.value)}
+          >
+            <option value="cash">Cash on delivery</option>
+            <option value="monthly">Monthly bill</option>
+            <option value="coupon">Coupon / token</option>
+            <option value="sarkari">Sarkari</option>
+          </select>
         </div>
         <div>
           <label className="label">Delivery days</label>
