@@ -30,14 +30,22 @@ function daysLeft(expiresOn: string): number {
   return Math.round((end.getTime() - now.getTime()) / 86400000);
 }
 
-// Serials are usually plain numbers (e.g. 1201 → 1220). If both ends parse as
-// numbers the book size is implied by the range, so the user doesn't retype it.
-function countFromSerials(from: string, to: string): number | null {
-  const a = Number(from.trim());
-  const b = Number(to.trim());
-  if (!from.trim() || !to.trim() || !Number.isInteger(a) || !Number.isInteger(b)) return null;
-  if (b < a) return null;
-  return b - a + 1;
+// Customers buy any quantity, not a fixed book of 20. The serials handed over
+// are consecutive, so the count is exactly the size of the range.
+function countFromSerials(
+  from: string,
+  to: string
+): { count: number } | { error: string } | null {
+  const f = from.trim();
+  const t = to.trim();
+  if (!f || !t) return null;
+  const a = Number(f);
+  const b = Number(t);
+  if (!/^\d+$/.test(f) || !/^\d+$/.test(t)) {
+    return { error: "Serial numbers should be digits only (e.g. 18886)." };
+  }
+  if (b < a) return { error: "Last serial must not be lower than the first." };
+  return { count: b - a + 1 };
 }
 
 export default function CouponsPage() {
@@ -51,12 +59,12 @@ export default function CouponsPage() {
   const [custId, setCustId] = useState("");
   const [serialFrom, setSerialFrom] = useState("");
   const [serialTo, setSerialTo] = useState("");
-  const [count, setCount] = useState("20");
   const [rate, setRate] = useState("");
   const [saving, setSaving] = useState(false);
 
   const derived = countFromSerials(serialFrom, serialTo);
-  const effectiveCount = derived ?? Number(count || 0);
+  const serialError = derived && "error" in derived ? derived.error : "";
+  const effectiveCount = derived && "count" in derived ? derived.count : 0;
   const selectedCustomer = customers.find((c) => c.id === custId);
 
   async function load() {
@@ -82,7 +90,7 @@ export default function CouponsPage() {
 
   async function sellBook(e: React.FormEvent) {
     e.preventDefault();
-    if (!custId || !serialFrom.trim() || !serialTo.trim() || !effectiveCount || !Number(rate)) return;
+    if (!custId || serialError || !effectiveCount || !Number(rate)) return;
     setSaving(true);
     const total = effectiveCount * Number(rate);
     const expiry = new Date();
@@ -122,7 +130,6 @@ export default function CouponsPage() {
     setCustId("");
     setSerialFrom("");
     setSerialTo("");
-    setCount("20");
     setRate("");
     setShowForm(false);
     load();
@@ -227,7 +234,7 @@ export default function CouponsPage() {
         </div>
         {canEdit && (
           <button className="btn-primary" onClick={() => setShowForm((v) => !v)}>
-            {showForm ? "Cancel" : "＋ Sell coupon book"}
+            {showForm ? "Cancel" : "＋ Sell coupons"}
           </button>
         )}
       </div>
@@ -270,7 +277,8 @@ export default function CouponsPage() {
                 className="input w-full"
                 value={serialFrom}
                 onChange={(e) => setSerialFrom(e.target.value)}
-                placeholder="e.g. 1201"
+                placeholder="e.g. 18886"
+                inputMode="numeric"
                 required
               />
             </label>
@@ -280,24 +288,24 @@ export default function CouponsPage() {
                 className="input w-full"
                 value={serialTo}
                 onChange={(e) => setSerialTo(e.target.value)}
-                placeholder="e.g. 1220"
-                required
-              />
-            </label>
-            <label className="block">
-              <span className="text-xs text-slate-500">
-                Number of coupons {derived !== null && "(from serial range)"}
-              </span>
-              <input
-                className="input w-full"
-                type="number"
-                value={derived !== null ? derived : count}
-                onChange={(e) => setCount(e.target.value)}
-                disabled={derived !== null}
+                placeholder="e.g. 18897"
+                inputMode="numeric"
                 required
               />
             </label>
           </div>
+
+          {serialError ? (
+            <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+              {serialError}
+            </div>
+          ) : effectiveCount > 0 ? (
+            <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm">
+              Handing over{" "}
+              <span className="font-bold text-brand-600">{effectiveCount} coupons</span>{" "}
+              ({serialFrom.trim()} to {serialTo.trim()})
+            </div>
+          ) : null}
 
           {effectiveCount > 0 && Number(rate) > 0 && (
             <div className="rounded-lg bg-brand-50 px-3 py-2 text-sm">
@@ -305,7 +313,8 @@ export default function CouponsPage() {
               <span className="font-bold text-brand-600">
                 {rs(effectiveCount * Number(rate))}
               </span>{" "}
-              now for {effectiveCount} bottles. This is recorded as a payment automatically.
+              now for {effectiveCount} bottle{effectiveCount === 1 ? "" : "s"} of water.
+              This is recorded as a payment automatically.
               <div className="mt-1 text-xs text-slate-500">
                 Valid for {COUPON_VALID_DAYS} days — until{" "}
                 {new Date(Date.now() + COUPON_VALID_DAYS * 86400000)
@@ -315,8 +324,15 @@ export default function CouponsPage() {
             </div>
           )}
 
-          <button className="btn-primary" disabled={saving}>
-            {saving ? "Saving…" : "Sell book"}
+          <button
+            className="btn-primary"
+            disabled={saving || !!serialError || !effectiveCount}
+          >
+            {saving
+              ? "Saving…"
+              : effectiveCount
+              ? `Sell ${effectiveCount} coupon${effectiveCount === 1 ? "" : "s"}`
+              : "Sell coupons"}
           </button>
         </form>
       )}

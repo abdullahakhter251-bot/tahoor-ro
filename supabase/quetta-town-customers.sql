@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS coupon_books (
   customer_id uuid NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
   serial_from text NOT NULL,
   serial_to text NOT NULL,
-  total_coupons int NOT NULL DEFAULT 20,
+  -- however many consecutive serials were handed over; there is no fixed size
+  total_coupons int NOT NULL,
   used_coupons int NOT NULL DEFAULT 0,
   rate_per_coupon numeric NOT NULL,
   total_amount numeric NOT NULL,
