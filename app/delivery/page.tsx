@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
 import { getSupabase } from "@/lib/supabase";
-import { todayStr, dayKeyOf, niceDate } from "@/lib/format";
+import { todayStr, dayKeyOf, niceDate, floorLabel } from "@/lib/format";
 import { useCanEdit, ViewerNotice } from "@/lib/role";
 
 export default function DeliveryPage() {
@@ -195,7 +195,9 @@ function DeliveryRow({
         <div>
           <div className="font-semibold">{customer.name}</div>
           <div className="text-xs text-slate-500">
-            {[customer.address, area].filter(Boolean).join(" · ")}
+            {[customer.address, floorLabel(customer.floor), area]
+              .filter(Boolean)
+              .join(" · ")}
           </div>
         </div>
         <div className="text-xs text-slate-400 shrink-0">

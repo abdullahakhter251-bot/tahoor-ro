@@ -22,6 +22,7 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
     name: "",
     phone: "",
     address: "",
+    floor: "",
     area_id: "",
     bottle_rate: 100,
     usual_bottles: 1,
@@ -50,6 +51,7 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
             name: data.name || "",
             phone: data.phone || "",
             address: data.address || "",
+            floor: data.floor || "",
             area_id: data.area_id || "",
             bottle_rate: Number(data.bottle_rate),
             usual_bottles: data.usual_bottles,
@@ -84,7 +86,11 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
     setBusy(true);
     setError("");
     const supabase = getSupabase();
-    const payload = { ...form, area_id: form.area_id || null };
+    const payload = {
+      ...form,
+      area_id: form.area_id || null,
+      floor: form.floor || null,
+    };
     const res = customerId
       ? await supabase.from("customers").update(payload).eq("id", customerId)
       : await supabase.from("customers").insert(payload);
@@ -188,8 +194,23 @@ export default function CustomerForm({ customerId }: { customerId?: string }) {
               className="input"
               value={form.address}
               onChange={(e) => set("address", e.target.value)}
-              placeholder="e.g. R-123, Sector 5"
+              placeholder="e.g. A1/148"
             />
+          </div>
+          <div>
+            <label className="label">Floor</label>
+            <select
+              className="input"
+              value={form.floor}
+              onChange={(e) => set("floor", e.target.value)}
+            >
+              <option value="">Not specified</option>
+              <option value="ground">Ground floor</option>
+              <option value="1st">1st floor</option>
+              <option value="2nd">2nd floor</option>
+              <option value="3rd">3rd floor</option>
+              <option value="4th">4th floor</option>
+            </select>
           </div>
         </div>
       </div>

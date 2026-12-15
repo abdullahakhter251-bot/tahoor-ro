@@ -36,6 +36,11 @@ export function niceDate(dateStr: string | null | undefined) {
   });
 }
 
+export function floorLabel(floor: string | null | undefined) {
+  if (!floor) return "";
+  return floor === "ground" ? "Ground floor" : `${floor} floor`;
+}
+
 // Build a WhatsApp link for a Pakistani number like 0300-1234567
 export function waLink(phone: string | null | undefined, message: string) {
   if (!phone) return null;

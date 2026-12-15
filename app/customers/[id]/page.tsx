@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { getSupabase } from "@/lib/supabase";
-import { rs, niceDate, waLink, todayStr } from "@/lib/format";
+import { rs, niceDate, waLink, todayStr, floorLabel } from "@/lib/format";
 import { useCanEdit } from "@/lib/role";
 
 export default function CustomerDetail() {
@@ -98,7 +98,9 @@ export default function CustomerDetail() {
             )}
           </h1>
           <p className="text-sm text-slate-500">
-            {[c.address, areaName].filter(Boolean).join(" · ")}
+            {[c.address, c.floor && floorLabel(c.floor), areaName]
+              .filter(Boolean)
+              .join(" · ")}
             {c.phone && <> · 📞 {c.phone}</>}
           </p>
         </div>
