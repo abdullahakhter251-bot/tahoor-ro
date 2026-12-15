@@ -6,7 +6,7 @@ import { todayStr, dayKeyOf, niceDate, floorLabel, rs } from "@/lib/format";
 import { useCanEdit, ViewerNotice } from "@/lib/role";
 
 type Settlement =
-  | { mode: "monthly" }
+  | { mode: "monthly"; received: number }
   | { mode: "cash"; cash: number }
   | { mode: "coupon"; serials: string[]; book: any };
 
@@ -34,17 +34,22 @@ export default function DeliveryPage() {
   const [areas, setAreas] = useState<any[]>([]);
   const [done, setDone] = useState<Record<string, any>>({});
   const [books, setBooks] = useState<Record<string, any[]>>({});
+  const [balances, setBalances] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
 
   async function load() {
     setLoading(true);
     const supabase = getSupabase();
-    const [c, a, d, b] = await Promise.all([
+    const [c, a, d, b, s] = await Promise.all([
       supabase.from("customers").select("*").eq("status", "active").order("name"),
       supabase.from("areas").select("*").order("name"),
       supabase.from("deliveries").select("*").eq("date", date),
       supabase.from("coupon_books").select("*").eq("status", "active"),
+      supabase.from("customer_stats").select("customer_id, balance"),
     ]);
+    const balanceBy: Record<string, number> = {};
+    (s.data || []).forEach((r: any) => (balanceBy[r.customer_id] = Number(r.balance || 0)));
+    setBalances(balanceBy);
     setCustomers((c.data as any) || []);
     setAreas((a.data as any) || []);
     const byCustomer: Record<string, any> = {};
@@ -130,6 +135,16 @@ export default function DeliveryPage() {
           method: "cash",
           date,
           note: `Cash on delivery (${given} bottle${given === 1 ? "" : "s"})`,
+        });
+      }
+
+      if (settle.mode === "monthly" && settle.received > 0) {
+        await supabase.from("payments").insert({
+          customer_id: customer.id,
+          amount: settle.received,
+          method: "cash",
+          date,
+          note: "Received on delivery (monthly customer)",
         });
       }
 
@@ -251,6 +266,7 @@ export default function DeliveryPage() {
               record={done[c.id]}
               scheduled={(c.delivery_days || []).includes(dayKey)}
               books={books[c.id] || []}
+              balance={balances[c.id] || 0}
               onMark={mark}
               onUndo={undo}
               canEdit={canEdit}
@@ -268,6 +284,7 @@ function DeliveryRow({
   record,
   scheduled,
   books,
+  balance,
   onMark,
   onUndo,
   canEdit,
@@ -277,6 +294,7 @@ function DeliveryRow({
   record: any;
   scheduled: boolean;
   books: any[];
+  balance: number;
   onMark: (
     c: any,
     s: "delivered" | "skipped",
@@ -291,9 +309,13 @@ function DeliveryRow({
   const [taken, setTaken] = useState(customer.usual_bottles || 1);
   const [mode, setMode] = useState<string>(customer.payment_type || "cash");
   const [cash, setCash] = useState("");
+  const [received, setReceived] = useState("");
   const [serialText, setSerialText] = useState("");
 
   const due = given * Number(customer.bottle_rate);
+  const receivedValue = Number(received || 0);
+  // What they will owe once today's bottles are added to the running khata.
+  const owedAfter = balance + due;
   const book = books[0];
   const couponsLeft = book ? book.total_coupons - book.used_coupons : 0;
 
@@ -404,8 +426,55 @@ function DeliveryRow({
       )}
 
       {mode === "monthly" && (
-        <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
-          No cash today — {rs(due)} added to the monthly bill.
+        <div className="space-y-2">
+          <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            {rs(due)} added to the monthly bill.
+            {owedAfter > 0 && (
+              <>
+                {" "}
+                Total then owed:{" "}
+                <span className="font-bold text-amber-600">{rs(owedAfter)}</span>
+              </>
+            )}
+          </div>
+          <div className="flex flex-wrap items-end gap-3">
+            <div>
+              <div className="label">Received now (optional)</div>
+              <input
+                className="input !w-32"
+                type="number"
+                inputMode="numeric"
+                value={received}
+                placeholder="0"
+                onChange={(e) => setReceived(e.target.value)}
+              />
+            </div>
+            {receivedValue > 0 && (
+              <div className="text-sm pb-2">
+                <div className="text-xs text-slate-400">After paying</div>
+                {owedAfter - receivedValue > 0 ? (
+                  <span className="font-bold text-amber-600">
+                    Still {rs(owedAfter - receivedValue)}
+                  </span>
+                ) : owedAfter - receivedValue < 0 ? (
+                  <span className="font-bold text-blue-600">
+                    Advance {rs(receivedValue - owedAfter)}
+                  </span>
+                ) : (
+                  <span className="font-bold text-emerald-600">Clear ✓</span>
+                )}
+              </div>
+            )}
+            {owedAfter > 0 && (
+              <button
+                type="button"
+                className="btn-outline !py-1.5 mb-0.5"
+                onClick={() => setReceived(String(Math.round(owedAfter)))}
+              >
+                Paid in full
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -466,7 +535,7 @@ function DeliveryRow({
                 ? { mode: "cash", cash: cashValue }
                 : mode === "coupon"
                 ? { mode: "coupon", serials, book }
-                : { mode: "monthly" }
+                : { mode: "monthly", received: receivedValue }
             )
           }
         >
