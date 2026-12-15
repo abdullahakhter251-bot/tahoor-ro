@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
+import Logo from "@/components/Logo";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -27,9 +28,8 @@ export default function LoginPage() {
     <div className="min-h-screen grid place-items-center p-4">
       <form onSubmit={login} className="card w-full max-w-sm space-y-4">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-brand-700">Tahoor<span className="text-red-600">.</span></h1>
-          <p className="text-[10px] font-semibold tracking-[0.2em] text-brand-600 uppercase">Premium Drinking Water</p>
-          <p className="text-sm text-slate-500 mt-2">Sign in to continue</p>
+          <Logo className="mx-auto" />
+          <p className="text-sm text-slate-500 mt-3">Sign in to continue</p>
         </div>
         <div>
           <label className="label">User</label>

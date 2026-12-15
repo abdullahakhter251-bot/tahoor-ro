@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 import { useRole } from "@/lib/role";
+import Logo from "@/components/Logo";
 
 const NAV = [
   { href: "/", label: "Dashboard", icon: "📊", adminOnly: false },
@@ -79,9 +80,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen lg:flex">
       <aside className="hidden lg:flex flex-col w-60 shrink-0 border-r border-slate-200 bg-white p-4">
         <div className="mb-6 px-2">
-          <div className="text-lg font-bold text-brand-700">Tahoor<span className="text-red-600">.</span></div>
-          <div className="text-[9px] font-semibold tracking-[0.2em] text-brand-600 uppercase">Premium Drinking Water</div>
-          <div className="text-[10px] text-slate-400 mt-0.5">Scheme 33, Karachi</div>
+          <Logo />
+          <div className="mt-1 text-center text-[10px] text-slate-400">
+            Scheme 33, Karachi
+          </div>
         </div>
         {nav}
         <div className="mt-auto pt-4 px-2 text-xs text-slate-400">
@@ -91,8 +93,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="lg:hidden sticky top-0 z-[500] flex items-center justify-between bg-white border-b border-slate-200 px-4 py-3">
-        <div className="font-bold text-brand-700 flex items-center gap-2">
-          <span className="text-brand-700 font-bold">Tahoor<span className="text-red-600">.</span></span> {roleBadge}
+        <div className="flex items-center gap-2">
+          <Logo compact /> {roleBadge}
         </div>
         <button
           className="btn-outline !py-1.5"
