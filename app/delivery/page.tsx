@@ -10,6 +10,7 @@ export default function DeliveryPage() {
   const [date, setDate] = useState(todayStr());
   const [areaFilter, setAreaFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
+  const [q, setQ] = useState("");
   const [customers, setCustomers] = useState<any[]>([]);
   const [areas, setAreas] = useState<any[]>([]);
   const [done, setDone] = useState<Record<string, any>>({});
@@ -38,12 +39,23 @@ export default function DeliveryPage() {
 
   const dayKey = dayKeyOf(date);
 
+  const term = q.trim().toLowerCase();
+
   const list = useMemo(() => {
     let l = customers;
-    if (!showAll) l = l.filter((c) => (c.delivery_days || []).includes(dayKey));
+    // Searching means you are looking for someone specific — an unscheduled
+    // walk-up or an extra drop — so the day filter must not hide them.
+    if (!showAll && !term)
+      l = l.filter((c) => (c.delivery_days || []).includes(dayKey));
     if (areaFilter !== "all") l = l.filter((c) => c.area_id === areaFilter);
+    if (term)
+      l = l.filter((c) =>
+        [c.name, c.address, c.phone, c.floor]
+          .filter(Boolean)
+          .some((v: string) => String(v).toLowerCase().includes(term))
+      );
     return l;
-  }, [customers, dayKey, areaFilter, showAll]);
+  }, [customers, dayKey, areaFilter, showAll, term]);
 
   const areaName = useMemo(() => {
     const m: Record<string, string> = {};
@@ -101,6 +113,13 @@ export default function DeliveryPage() {
         />
       </div>
 
+      <input
+        className="input w-full mb-2"
+        placeholder="🔍 Find any customer to deliver — name, house, phone…"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
+
       <div className="flex flex-wrap gap-2 mb-4">
         <select
           className="input !w-auto"
@@ -117,9 +136,15 @@ export default function DeliveryPage() {
         <button
           className={showAll ? "btn-primary" : "btn-outline"}
           onClick={() => setShowAll((v) => !v)}
+          disabled={!!term}
         >
-          {showAll ? "Showing all customers" : "Show all (extra delivery)"}
+          {showAll ? "Showing everyone" : "Show everyone (not just today)"}
         </button>
+        {q && (
+          <button className="btn-outline" onClick={() => setQ("")}>
+            ✕ Clear search
+          </button>
+        )}
       </div>
 
       {!canEdit && <ViewerNotice />}
@@ -128,7 +153,16 @@ export default function DeliveryPage() {
         <p className="text-slate-400">Loading…</p>
       ) : list.length === 0 ? (
         <div className="card text-center text-slate-400">
-          No deliveries due on this day.
+          {term ? (
+            <>No customer matches “{q}”.</>
+          ) : (
+            <>
+              No deliveries scheduled for this day.
+              <div className="mt-1 text-xs">
+                Search above, or tap “Show everyone”, to deliver to anyone.
+              </div>
+            </>
+          )}
         </div>
       ) : (
         <div className="space-y-2">
@@ -138,6 +172,7 @@ export default function DeliveryPage() {
               customer={c}
               area={areaName[c.area_id] || ""}
               record={done[c.id]}
+              scheduled={(c.delivery_days || []).includes(dayKey)}
               onMark={mark}
               onUndo={undo}
               canEdit={canEdit}
@@ -153,6 +188,7 @@ function DeliveryRow({
   customer,
   area,
   record,
+  scheduled,
   onMark,
   onUndo,
   canEdit,
@@ -160,6 +196,7 @@ function DeliveryRow({
   customer: any;
   area: string;
   record: any;
+  scheduled: boolean;
   onMark: (c: any, s: "delivered" | "skipped", g: number, t: number) => void;
   onUndo: (c: any) => void;
   canEdit: boolean;
@@ -193,7 +230,14 @@ function DeliveryRow({
     <div className="card space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="font-semibold">{customer.name}</div>
+          <div className="font-semibold flex flex-wrap items-center gap-2">
+            {customer.name}
+            {!scheduled && (
+              <span className="badge bg-amber-100 text-amber-700">
+                Extra delivery
+              </span>
+            )}
+          </div>
           <div className="text-xs text-slate-500">
             {[customer.address, floorLabel(customer.floor), area]
               .filter(Boolean)
